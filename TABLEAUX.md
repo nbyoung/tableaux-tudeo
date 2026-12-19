@@ -4,11 +4,11 @@
 
 Legend: `tabloio gates`.
 
-| Id | Task | ❔ | 📝 | 📌 | 🔧…🚀 ×0 |
-|---|---|:-:|:-:|:-:|:-:|
-| [`b3e7`](.tableaux/tasks/b3e7.yaml) | Tableaux series | ⚪ | 🤖👀 | 🤖👀 |  |
+| Id | Task | ❔ ×0 | 📝 | 📌 | 🔧 | 📐…🚀 ×0 |
+|---|---|:-:|:-:|:-:|:-:|:-:|
+| [`b3e7`](.tableaux/tasks/b3e7.yaml) | Tableaux series |  | 🟢 | 🤖👀 | 🤖 |  |
 
-❔ undefined · 📝 defined · 📌 mockup · 🔧 function · 🚀 release · ⚪ undefined · 🤖 an agent contributes · 👀 a reviewer accepts.
+❔ undefined · 📝 defined · 📌 mockup · 🔧 function · 📐 design · 🚀 release · 🟢 nominal · 🤖 an agent contributes · 👀 a reviewer accepts.
 
 ## Notes
 
