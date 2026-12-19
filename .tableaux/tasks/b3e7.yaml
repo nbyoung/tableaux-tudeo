@@ -1,0 +1,25 @@
+# tasks/b3e7.yaml — the root task
+title: Tableaux series
+description: >
+  The first series, a technical series on Tableaux for practitioners, produced
+  with Tudeo in this repository. The first piece presents a plan that lives in
+  Git, over a small demonstration repository that tabloio operates. Each piece
+  becomes a task under this one, and a piece's progress maps onto the gates as
+  the Tudeo description's section 15.3 states. Out of scope: publication to a
+  video host. Agents contribute at the gates the junctions name; the owner
+  reviews where they say, and every piece inherits them.
+assignee: nbyoung@nbyoung.com
+references:
+  - { url: STYLE.md, text: The series' rules }
+  - { url: "https://github.com/nbyoung/tudeo/blob/main/docs/DESCRIPTION.md", text: The Tudeo description }
+  - { url: "https://github.com/nbyoung/tableaux", text: Tableaux }
+junctions:
+  defined:        { contributor: noreply@anthropic.com, model: claude-sonnet, reviewer: nbyoung@nbyoung.com }
+  mockup:         { contributor: noreply@anthropic.com, model: claude-sonnet, reviewer: nbyoung@nbyoung.com }
+  function:       { contributor: noreply@anthropic.com, model: claude-sonnet, reviewer: false }
+  design:         { contributor: noreply@anthropic.com, model: claude-sonnet, reviewer: nbyoung@nbyoung.com }
+  implementation: { contributor: nbyoung@nbyoung.com }
+  unit:           { applies: false }
+  integrate:      { applies: false }
+  validate:       { contributor: nbyoung@nbyoung.com }
+  release:        { contributor: nbyoung@nbyoung.com }
