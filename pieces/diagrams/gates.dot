@@ -1,0 +1,21 @@
+// The gates (t01, scene gates), left to right with each gate's emoji above its short name (tableaux-tudeo STYLE.md).
+// Variant accepted by the owner 2026-12-19: emoji cells 120 pt, short names (Function, Unit, Integrate, Validate),
+// arrows joining whole nodes so every gap is equal and the row stays level. Names land at about 29 px.
+// Emoji are Microsoft Fluent Emoji image files in the Flat style (MIT, brand/emoji/LICENSE).
+digraph gates {
+  rankdir=LR;
+  node [shape=plain];  // style="" goes on each node: dot -N defaults beat a file's node [] statement
+  edge [arrowsize=0.6, penwidth=1.5, tailport="e", headport="w"];
+  graph [nodesep=0.2, ranksep=0.3];
+  undefined [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" BGCOLOR="transparent"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/undefined.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="125">Undefined</TD></TR></TABLE>>];
+  defined [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" BGCOLOR="transparent"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/defined.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="125">Defined</TD></TR></TABLE>>];
+  mockup [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" BGCOLOR="transparent"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/mockup.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="125">Mockup</TD></TR></TABLE>>];
+  function [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" BGCOLOR="transparent"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/function.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="125">Function</TD></TR></TABLE>>];
+  design [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" BGCOLOR="transparent"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/design.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="125">Design</TD></TR></TABLE>>];
+  implementation [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" BGCOLOR="transparent"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/implementation.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="125">Implementation</TD></TR></TABLE>>];
+  unit [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" BGCOLOR="transparent"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/unit.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="125">Unit</TD></TR></TABLE>>];
+  integrate [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" BGCOLOR="transparent"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/integrate.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="125">Integrate</TD></TR></TABLE>>];
+  validate [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" BGCOLOR="transparent"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/validate.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="125">Validate</TD></TR></TABLE>>];
+  release [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0" BGCOLOR="transparent"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/release.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="125">Release</TD></TR></TABLE>>];
+  undefined -> defined -> mockup -> function -> design -> implementation -> unit -> integrate -> validate -> release;
+}

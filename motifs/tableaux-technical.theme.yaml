@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nbyoung/tudeo/main/schemas/1/theme.schema.json
+# The technical series' theme: the dark ground, the light ink and the plum emphasis of the second composite cut.
+theme: tableaux-technical
+brand: tableaux
+background: sheet-paper-dark
+text: rule-ink-dark
+heading: rule-ink-dark
+emphasis: provenance-plum-dark
+muted: rule-ink-dark
+rule: rule-ink-dark
+panel: rule-ink
+contrast: high
+framing: { margin: 6%, logo: lockup }
+terminal: { background: sheet-paper-dark, text: rule-ink-dark, prompt: provenance-plum-dark }

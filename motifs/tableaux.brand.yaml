@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nbyoung/tudeo/main/schemas/1/brand.schema.json
+# The Tableaux brand: the palette of brand/source/tableaux_colours.json in https://github.com/nbyoung/tableaux
+# (commit 1cabc00), under § 6's names, and its flat lockup in the dark ink (brand/logo-flat-dark.svg: the upstream file with its dark-scheme rule fixed, since librsvg ignores the media query). The brand names no typefaces, so every face takes the
+# embedded DejaVu default.
+brand: tableaux
+logo: { lockup: brand/logo-flat-dark.svg }
+colours:
+  rule-ink:             '#1C1D1F'
+  rule-ink-dark:        '#E6E6E3'
+  provenance-plum:      '#663D80'
+  provenance-plum-dark: '#C8A6DD'
+  sheet-paper:          '#F1F1EC'
+  sheet-paper-dark:     '#212326'
+  nominal-green:        '#5FD295'
+  at-risk-yellow:       '#F8CA4D'
+  stalled-red:          '#CF253E'
+  stalled-red-dark:     '#EC6A7A'

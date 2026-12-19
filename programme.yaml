@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nbyoung/tudeo/main/schemas/1/programme.schema.json
+programme: tableaux
+language: 1
+title: Tableaux
+brand: tableaux
+sources:
+  - { id: tableaux, url: https://github.com/nbyoung/tableaux }
+  - { id: tabloio, url: https://github.com/nbyoung/tabloio }
+  - { id: tablotui, url: https://github.com/nbyoung/tablotui }
+  - { id: tableaud, url: https://github.com/nbyoung/tableaud }
+series:
+  - tableaux-technical

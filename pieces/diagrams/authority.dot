@@ -1,0 +1,35 @@
+// The authority tree (t01, scene authority), drawn for the frame's shape (about 16:9): each task's label takes three
+// lines (id, title, assignee), so the tree grows down three ranks instead of across, and the trunk runs beneath it as a fourth. Shading is a
+// highlight, so it takes literal colours (0ed2 M4): Provenance Plum (#663D80) at about 30% opacity, deepening where
+// one authority's subtree nests in another's.
+digraph authority {
+  rankdir=TB;
+  ranksep=0.75; nodesep=0.5;
+  node [shape=box, margin="0.22,0.1"];
+
+  subgraph cluster_ada {
+    label="Ada, the owner: the whole tree"; labeljust=l; margin=18;
+    style=filled; fillcolor="#663D8050"; color="#663D8050";
+    a1c0 [label="a1c0\nWeather station\nAda"];
+    subgraph cluster_ben {
+      label="Ben: the sensor node"; labeljust=l; margin=14;
+      style=filled; fillcolor="#663D8050"; color="#663D8050";
+      n4e2b [label="4e2b\nSensor node\nBen"];
+      n9f31 [label="9f31\nSensor board\nAda"];
+      c07d [label="c07d\nNode firmware\nBen"];
+    }
+    n7b2e [label="7b2e\nGateway\nAda"];
+    n3c5d [label="3c5d\nDashboard\nDan"];
+  }
+  a1c0 -> n4e2b; a1c0 -> n7b2e; a1c0 -> n3c5d;
+  n4e2b -> n9f31; n4e2b -> c07d;
+
+  // The trunk: one commit marked as the authorisation of 3c5d.
+  main [shape=plaintext, style="", label="main"];
+  node [shape=circle, label="", width=0.34, height=0.34, fixedsize=true];
+  edge [arrowhead=none, penwidth=2];
+  {rank=same; main -> t1 [style=invis]; t1 -> t2 -> t3 -> t4 -> t5 -> t6 -> t7;}
+  t5 [width=0.56, height=0.56, style=filled, fillcolor="#C8A6DD", color="#C8A6DD"];
+  n3c5d -> t5 [dir=back, arrowtail=normal, penwidth=1.5, style=dashed, color="#C8A6DD", fontcolor="#C8A6DD", minlen=2, label="  Authorised: 3c5d, by Ada"];
+  n9f31 -> main [style=invis];
+}

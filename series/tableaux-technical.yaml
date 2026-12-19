@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nbyoung/tudeo/main/schemas/1/series.schema.json
+series: tableaux-technical
+title: Tableaux, for practitioners
+theme: tableaux-technical
+voice: en_US-bryce-medium
+audience: Practitioners who plan technical work in Git and have not met Tableaux
+thread: One small demonstration project, a weather station, follows its plan from a file to a review
+style: STYLE.md
+pieces: [t01-plan-in-git]
