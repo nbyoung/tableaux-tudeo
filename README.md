@@ -11,4 +11,6 @@ Each piece becomes a task of this repository's Tableaux project, which forms the
 task in Tudeo's plan. The pieces cite their subjects, [Tableaux](https://github.com/nbyoung/tableaux) and its tools,
 by URL and commit.
 
+The owner's rulings on the series live in [`docs/RULINGS.md`](docs/RULINGS.md).
+
 The repository carries the MIT licence; see [`LICENSE`](LICENSE).
