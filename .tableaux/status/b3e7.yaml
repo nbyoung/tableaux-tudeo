@@ -1,4 +1,3 @@
-gate: defined
+gate: mockup
 state: nominal
-reason: review
-note: The mockup in docs/mockups/b3e7 awaits review; MOCKUP.md lists trade-offs M1 to M9
+note: M1 to M9 ruled as recommended (docs/RULINGS.md, 4c48015); the owner reviewed the mockup in df9ee4f
