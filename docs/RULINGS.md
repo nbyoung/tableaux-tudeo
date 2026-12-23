@@ -32,3 +32,5 @@ The owner ruled on the commercial series' outline ([`COMMERCIAL.md`](COMMERCIAL.
 | C3 | The commercial piece's place in the plan | `b3e7` covers both series, and its description says so |
 | C4 | The technical series' name | `tableaux-technical` stays. The series' title may become more specific to its technical theme |
 | C5 | The prompt in the call to act | It asks the agent to install the Tableaux tools. A trial of that installation, planned in the outline, passes before the commercial series' release |
+| C6 | Model names in the demonstration | The demonstration repository names Claude models, in its junctions and its `Model:` trailers, and the piece shows them |
+| C7 | The closing card | It reads "Boss your agents now!", while the narration keeps the copy's last line, "Boss your agents, not the other way around!" |

@@ -15,8 +15,9 @@ The programme holds two series, side by side under one brand, one theme and one 
 
 A piece's name begins with its series' letter and its number in that series, and every piece lies in `pieces/`, where
 the series share the drawings in `pieces/diagrams/`. `pieces/build-demo.sh` builds the technical series' demonstration
-repository. [`docs/COMMERCIAL.md`](docs/COMMERCIAL.md) outlines the commercial piece, which stands as a stub until its
-scenes are written.
+repository, and `pieces/build-commercial-demo.sh` the commercial series'. [`docs/COMMERCIAL.md`](docs/COMMERCIAL.md)
+holds what the commercial piece's file cannot say: the feeling each scene moves, the trial its call to act owes and
+the scenes of a longer cut.
 
 Cuts stay in `cuts/`, which Git ignores, and recorded takes live outside Git in a backed-up media directory that each
 machine's Tudeo configuration names.
@@ -28,8 +29,8 @@ by URL and commit.
 ## Tools
 
 A cut needs [Tudeo](https://github.com/nbyoung/tudeo), installed as its README's "Installing" section states. The pieces'
-terminal and browser scenes also run two Tableaux tools: `tabloio`, which `pieces/build-demo.sh` uses to build the
-demonstration repository, and `tableaud`, which serves it to the browser. With Go 1.27 or later:
+terminal and browser scenes also run two Tableaux tools: `tabloio`, which the two builders use to build the
+demonstration repositories, and `tableaud`, which serves each to the browser. With Go 1.27 or later:
 
 ```sh
 go install github.com/nbyoung/tabloio/cmd/tabloio@latest

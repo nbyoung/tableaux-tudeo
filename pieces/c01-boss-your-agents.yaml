@@ -1,5 +1,5 @@
-# The author's stub for the commercial piece, not yet extracted. The goals bind the extraction; the scenes, with the
-# feeling each one moves and a draft of the narration, live in docs/COMMERCIAL.md.
+# The commercial piece: "Boss your agents in Git". docs/COMMERCIAL.md holds what this file cannot say: the feeling each
+# scene moves, the departures from the owner's copy, the trial before release and the scenes of a longer cut.
 piece: c01-boss-your-agents
 title: Boss your agents in Git
 series: tableaux-commercial
@@ -35,8 +35,8 @@ goals:
     - tableaud:README.md
 open:
   - "The opening states the viewer's experience of working with agents. No source supports it, so the narration speaks to the viewer and gives no figure"
-  - "The demonstration repository is invented: the technical series' weather station as a project already under way with agents, before and after it adopts Tableaux. The series owes a builder for both states, with sample identities at example.org"
-  - "The prompt in the call to act is shown as the viewer's words to their own agent; the session around it is invented"
+  - "The demonstration repository is invented: the technical series' weather station as a project already under way with agents, before and after it adopts Tableaux. build-commercial-demo.sh, beside the pieces, builds both states with sample identities at example.org"
+  - "The prompt in the call to act is shown as the viewer's words to their own agent; the session around it is invented, and the table beneath it is the first rows of tabloio tableau --text --width 96 on the builder's repository"
   - "No command starts a project yet (tableaux README.md, Owners). An agent adopts Tableaux by reading README.md and SYNTAX.md and writing the files, and it needs tablo and tabloio installed to validate and to show the tableau"
   - "The prompt in the call to act asks the agent to install the tools, which no trial has yet tested; the trial in docs/COMMERCIAL.md, The trial before release, passes before the piece completes validate"
   - "The gates are standard in the sense that SYNTAX.md publishes one software gate set for projects to copy; no outside body sets them"
@@ -45,3 +45,169 @@ sources:
   - { id: tableaux, commit: 008baf60c2547921d09182a3b1cb3841cc67a911, paths: [README.md, SYNTAX.md, VIEWS.md] }
   - { id: tabloio, commit: f17540ed7ba97c0787f3ace24f7f14478e13a3cd, paths: [README.md] }
   - { id: tableaud, commit: 129cfa9f79574ae39186a0617bae378a77f4ead1, paths: [README.md] }
+
+# The sessions every running scene shares: a throwaway directory, an empty environment, the series' builder
+# (build-commercial-demo.sh, beside the pieces) in hidden setup, and the sample identity. The first two scenes run in
+# the repository before it adopts Tableaux, and the rest in the same repository after.
+x-env: &env
+  GIT_AUTHOR_NAME: Ada Lovelace
+  GIT_AUTHOR_EMAIL: ada@example.org
+  GIT_COMMITTER_NAME: Ada Lovelace
+  GIT_COMMITTER_EMAIL: ada@example.org
+  GIT_PAGER: cat
+x-before: &before
+  setup: [sh $TUDEO_PIECE_DIR/build-commercial-demo.sh demo before, cd demo]
+  env: *env
+x-after: &after
+  setup: [sh $TUDEO_PIECE_DIR/build-commercial-demo.sh demo, cd demo]
+  env: *env
+
+scenes:
+  - id: overwhelmed
+    form: terminal-interactive
+    fidelity: rendered
+    visual:
+      session: *before
+      steps:
+        - wait: 0.6s
+        - type: git branch -v
+        - wait: 3s
+    narration: |
+      Are you overwhelmed by the demand agents are now putting on your working life?
+      Perhaps you brought them in yourself, to get more done. Perhaps the decision came from above.
+      Either way, the work did not get lighter. It multiplied.
+
+  - id: lost
+    form: terminal-interactive
+    fidelity: rendered
+    visual:
+      session: *before
+      steps:
+        - wait: 0.6s
+        - type: git log --oneline --all -24
+        - wait: 3s
+    narration: |
+      Are you getting lost in all of the prompts, projects and productivity gains AI now mandates?
+      Six sessions open. A dozen branches you did not name. Changes you approved faster than you could read them.
+
+  - id: who-is-boss
+    form: text
+    fidelity: rendered
+    pad: 2s
+    visual: { heading: "Who's the boss of your software development now?" }
+    narration: |
+      Who's the boss of your software development now?
+
+  - id: turn
+    form: text
+    fidelity: rendered
+    visual: { heading: Boss your agents in Git, subheading: Tableaux }
+    cites: [tableaux:README.md]
+    narration: |
+      Tableaux puts you back in control.
+      It keeps one plan in your Git repository, beside the work, and you and your agents both read it.
+
+  - id: table
+    form: screen-capture
+    fidelity: rendered
+    visual:
+      describe: "tableaud serve in a browser: the tableau of the weather station, every task and every gate"
+      serve: sh $TUDEO_PIECE_DIR/build-commercial-demo.sh demo >/dev/null 2>&1 && cd demo && tableaud serve -C . --addr 127.0.0.1:{port} --poll 0 --as ada@example.org
+      url: /tableau?level=glance&open=a1c0,4e2b
+    cites: [tableaux:README.md, tableaux:VIEWS.md, tableaud:README.md]
+    narration: |
+      A simple tabular format plans and tracks your project tasks across standard gates.
+      Your tasks run down the side. The gates run across, the same for every task, from defined to release.
+      One look shows where each task stands, and who does the work at each gate: you, or an agent.
+
+  - id: next
+    form: terminal-interactive
+    fidelity: rendered
+    visual:
+      session: *after
+      steps:
+        - wait: 4s
+        - type: tabloio queue --text --width 110
+        - wait: 3s
+    cites: [tableaux:VIEWS.md, tabloio:README.md]
+    narration: |
+      So when six things want you at once, you ask one question: what do I do next?
+      The answer comes from the plan and from Git's history.
+      First the reviews you owe. Then the work that is ready. Then the work that waits, and why.
+
+  - id: brief
+    form: terminal-interactive
+    fidelity: rendered
+    visual:
+      session: *after
+      steps:
+        - wait: 5s
+        - type: tabloio queue --person agent@example.org --brief 3c5d unit | head -23
+        - wait: 3s
+    cites: [tableaux:VIEWS.md, tableaux:README.md, tabloio:README.md]
+    narration: |
+      Collaborate directly with agents through tools and workflows you're already using:
+      Git, your terminal, your agent's own session.
+      Hand the agent one item as a brief. It names the task, the gate, and the conditions the work must meet.
+      The agent commits under its own name.
+
+  - id: oversight
+    form: screen-capture
+    fidelity: rendered
+    visual:
+      describe: "tableaud serve in a browser: the tableau on the sensor node's branch, with every junction's mark, an agent alone or an agent and a reviewer"
+      serve: sh $TUDEO_PIECE_DIR/build-commercial-demo.sh demo >/dev/null 2>&1 && cd demo && tableaud serve -C . --addr 127.0.0.1:{port} --poll 0 --as ada@example.org
+      url: /context?task=4e2b&historical=on
+    cites: [tableaux:README.md, tableaud:README.md]
+    narration: |
+      Apply the precise oversight required to achieve speed with confidence.
+      The plan says, gate by gate, where an agent's work passes on its own and where a person must look.
+      You decide which is which, so your attention goes where the risk is.
+
+  - id: accepted
+    form: terminal-interactive
+    fidelity: rendered
+    visual:
+      session: *after
+      steps:
+        - wait: 0.6s
+        - type: git log -3
+        - wait: 3s
+    cites: [tableaux:README.md, tableaux:SYNTAX.md]
+    narration: |
+      And when the work is good, you say so, in one commit.
+      The history shows what the agent did, and that the decision was yours.
+
+  - id: try
+    form: terminal-static
+    fidelity: rendered
+    visual:
+      lines:
+        - "> Read the README and SYNTAX at github.com/nbyoung/tableaux, and install the Tableaux tools."
+        - "> Set up a Tableaux plan for this repository, with me as the owner."
+        - "> Add a task for each piece of work in progress and record each at the gate it has reached."
+        - "> Validate the plan and show me the tableau."
+        - ""
+        - "┌──────┬─────────────────────┬───────┬──────┬──────┬────┬──────┬────┬────┬────┬────┬────┐"
+        - "│ Id   │ Task                │ ❔ ×0 │  📝  │  📌  │ 🔧 │  📐  │ 🧱 │ 📏 │ 🔗 │ 🌍 │ 🚀 │"
+        - "├──────┼─────────────────────┼───────┼──────┼──────┼────┼──────┼────┼────┼────┼────┼────┤"
+        - "│ a1c0 │ *Weather station*   │       │ 🟢👓 │ 🤖👀 │ 🤖 │ 🤖👀 │ 🤖 │ 🤖 │ 🤖 │ 🧑 │ 🧑 │"
+        - "│ 4e2b │   *Sensor node* (3) │       │ 🟢👓 │ 🤖👀 │ 🤖 │ 🤖👀 │ 🤖 │ 🤖 │ 🤖 │ 🧑 │ 🧑 │"
+        - "│ 7b2e │   *Gateway* (2)     │       │      │      │ 🟢 │ 🤖👀 │ 🤖 │ 🤖 │ 🤖 │ 🧑 │ 🧑 │"
+        - "│ 3c5d │   Dashboard charts  │       │      │      │    │      │ 🟢 │ 🤖 │ 🤖 │ 🧑 │ 🧑 │"
+        - "│ f2a8 │   Mast trial        │       │  🟢  │  —   │ —  │  —   │ —  │ —  │ —  │ 🧑 │ 🧑 │"
+        - "└──────┴─────────────────────┴───────┴──────┴──────┴────┴──────┴────┴────┴────┴────┴────┘"
+    cites: [tableaux:README.md, tableaux:SYNTAX.md]
+    narration: |
+      Direct your agent to try Tableaux today, even on projects you've already started.
+      Ask it to read the Tableaux documents, set up a plan for your repository, and record your work at the gates it has reached.
+      Your code and your history stay as they are.
+
+  - id: close
+    form: text
+    fidelity: rendered
+    pad: 2s
+    visual: { heading: "Boss your agents now!", subheading: github.com/nbyoung/tableaux }
+    narration: |
+      The technical series shows each step, starting with a plan that lives in Git.
+      Boss your agents, not the other way around!

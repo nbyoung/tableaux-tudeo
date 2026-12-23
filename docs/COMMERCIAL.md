@@ -6,15 +6,13 @@ their employer's mandate, and it works through feeling: the piece names the view
 and shows Tableaux put the viewer back in charge. It ends on one act, that the viewer directs their own agent to try
 Tableaux on a project already started, and it names the technical series once as the next step.
 
-The owner accepts this outline and the narration's draft generally ([`RULINGS.md`](RULINGS.md), C1 and C2) and edits
-the script while refining the scenes. The stub,
-[`pieces/c01-boss-your-agents.yaml`](../pieces/c01-boss-your-agents.yaml), states the piece's aim, what a viewer
-retains, what it must show and avoid, and its unsupported or invented content; this document holds the scenes and a
-draft of the narration. `tudeo brief extract` carries the stub and the house style to the agent that writes the
-scenes and does not carry this document, so whoever dispatches the extraction hands it over beside the brief.
+The owner accepts the outline and the narration generally ([`RULINGS.md`](RULINGS.md), C1 and C2) and edits the script
+while refining the scenes. The piece, [`pieces/c01-boss-your-agents.yaml`](../pieces/c01-boss-your-agents.yaml), is
+the one home of its aim, its scenes, their forms and pictures, the narration and the sources each scene cites. This
+document holds what the piece cannot say: the feeling each scene moves, where the narration departs from the owner's
+copy, the trial the call to act owes, and the scenes of a longer cut.
 
 - [The arc](#the-arc)
-- [Narration](#narration)
 - [The owner's copy in the narration](#the-owners-copy-in-the-narration)
 - [The call to act](#the-call-to-act)
 - [Towards five minutes](#towards-five-minutes)
@@ -27,92 +25,22 @@ Each scene moves the viewer one step, and a scene that only explains has no plac
 the piece, one question stands alone on a quiet card, and the table that follows is the first calm picture: the same
 project, in order.
 
-| # | Scene | The viewer moves from | to | Form | The viewer sees | Words | s |
-|---|---|---|---|---|---|--:|--:|
-| 1 | `overwhelmed` | Private strain | Being recognised | terminal-static | `git branch --all` in a project that agents work on without a plan: a frame full of branches | 40 | 18 |
-| 2 | `lost` | Being recognised | Admitting the thread is lost | terminal-static | `git log --oneline --all` in the same project: a frame full of commits whose subjects say little | 35 | 16 |
-| 3 | `who-is-boss` | Lostness | The uncomfortable question | text | One line on an empty card: "Who's the boss of your software development now?" | 8 | 5 |
-| 4 | `turn` | The question | Relief: an answer exists | text | The title, "Boss your agents in Git", with the Tableaux lockup | 25 | 11 |
-| 5 | `table` | Relief | Orientation: everything in one view | screen-capture | `tableaud serve`, the tableau of the same project: tasks down, gates from left to right with their emoji, 🧑 and 🤖 in the cells | 51 | 22 |
-| 6 | `next` | Orientation | Focus: one thing to do now | terminal-interactive | `tabloio queue --text`: a review owed, work ready, work that waits and its cause | 45 | 20 |
-| 7 | `brief` | Focus | Command: the developer directs the agent | terminal-static | An excerpt of `tabloio queue --brief`: the task, the gate, its conditions, the contributor and the reviewer | 46 | 20 |
-| 8 | `oversight` | Command | Confidence: nothing that matters passes unseen | screen-capture | `tableaud serve`, the tableau on one branch of the tree: 🤖 where an agent's work passes on its own, 🤖👀 where a person reviews | 43 | 19 |
-| 9 | `accepted` | Confidence | Ownership: the decision is on record as the developer's | terminal-static | The Git log of one task: an agent's commits with their `Model:` trailer, then the developer's `Reviewed:` commit | 25 | 11 |
-| 10 | `try` | Ownership | Resolve: a small, safe act today | terminal-static | The prompt the developer gives their agent, and the first lines of the tableau that comes back | 46 | 20 |
-| 11 | `close` | Resolve | Rallied | text | "Boss your agents, not the other way around!", the lockup and `github.com/nbyoung/tableaux` | 22 | 11 |
+| # | Scene | The viewer moves from | to |
+|---|---|---|---|
+| 1 | `overwhelmed` | Private strain | Being recognised |
+| 2 | `lost` | Being recognised | Admitting the thread is lost |
+| 3 | `who-is-boss` | Lostness | The uncomfortable question |
+| 4 | `turn` | The question | Relief: an answer exists |
+| 5 | `table` | Relief | Orientation: everything in one view |
+| 6 | `next` | Orientation | Focus: one thing to do now |
+| 7 | `brief` | Focus | Command: the developer directs the agent |
+| 8 | `oversight` | Command | Confidence: nothing that matters passes unseen |
+| 9 | `accepted` | Confidence | Ownership: the decision is on record as the developer's |
+| 10 | `try` | Ownership | Resolve: a small, safe act today |
+| 11 | `close` | Resolve | Rallied |
 
-386 words; 18 + 16 + 5 + 11 + 22 + 20 + 20 + 19 + 11 + 20 + 11 = 173 seconds. A scene's seconds take 140 spoken
-words a minute and add its pad: 0.6 seconds, and 2 seconds after `who-is-boss` and `close`. The product appears at 50
-seconds, and the viewer has seen the table, the queue and the brief by two minutes.
-
-The scenes draw on these sources: `turn` on the `tableaux` README.md's opening and Project; `table` on its Gates,
-Status and Junctions and on VIEWS.md's Global tableau; `next` on VIEWS.md's Contributor work queue; `brief` on
-VIEWS.md's The brief and README.md's Roles; `oversight` on README.md's Junctions; `accepted` on README.md's Status
-and SYNTAX.md's Commit trailers; `try` on README.md's Owners and SYNTAX.md's Layout. `overwhelmed` and `lost` state
-the viewer's experience, which no source supports.
-
-## Narration
-
-A draft, which the owner edits while refining the scenes. Lines from the owner's copy stand in italics.
-
-**1 `overwhelmed`**
-
-> *Are you overwhelmed by the demand agents are now putting on your working life?* Perhaps you brought them in
-> yourself, to get more done. Perhaps the decision came from above. Either way, the work did not get lighter. It
-> multiplied.
-
-**2 `lost`**
-
-> *Are you getting lost in all of the prompts, projects and productivity gains AI now mandates?* Six sessions open. A
-> dozen branches you did not name. Changes you approved faster than you could read them.
-
-**3 `who-is-boss`**
-
-> *Who's the boss of your software development now?*
-
-**4 `turn`**
-
-> *Tableaux puts you back in control.* It keeps one plan in your Git repository, beside the work, and you and your
-> agents both read it.
-
-**5 `table`**
-
-> *A simple tabular format plans and tracks your project tasks across standard gates.* Your tasks run down the side.
-> The gates run across, the same for every task, from defined to release. One look shows where each task stands, and
-> who does the work at each gate: you, or an agent.
-
-**6 `next`**
-
-> So when six things want you at once, you ask one question: what do I do next? The answer comes from the plan and
-> from Git's history. First the reviews you owe. Then the work that is ready. Then the work that waits, and why.
-
-**7 `brief`**
-
-> *Collaborate directly with agents through tools and workflows you're already using:* Git, your terminal, your
-> agent's own session. Hand the agent one item as a brief. It names the task, the gate, and the conditions the work
-> must meet. The agent commits under its own name.
-
-**8 `oversight`**
-
-> *Apply the precise oversight required to achieve speed with confidence.* The plan says, gate by gate, where an
-> agent's work passes on its own and where a person must look. You decide which is which, so your attention goes
-> where the risk is.
-
-**9 `accepted`**
-
-> And when the work is good, you say so, in one commit. The history shows what the agent did, and that the decision
-> was yours.
-
-**10 `try`**
-
-> *Direct your agent to try Tableaux today, even on projects you've already started.* Ask it to read the Tableaux
-> documents, set up a plan for your repository, and record your work at the gates it has reached. Your code and your
-> history stay as they are.
-
-**11 `close`**
-
-> The technical series shows each step, starting with a plan that lives in Git. *Boss your agents, not the other way
-> around!*
+The product appears within a minute, and the viewer has seen the table, the queue and the brief by two minutes.
+`overwhelmed` and `lost` state the viewer's experience, which no source supports; the piece lists that under `open`.
 
 ## The owner's copy in the narration
 
@@ -136,7 +64,7 @@ Add a task for each piece of work in progress and record each at the gate it has
 Validate the plan and show me the tableau.
 ```
 
-The piece gives no instruction beyond it. The prompt is true of the documents and tools at the stub's commits: the
+The piece gives no instruction beyond it. The prompt is true of the documents and tools at the piece's commits: the
 `tableaux` README.md says how to install each tool, from a release archive or with `go install`; no command starts a
 project, so the agent writes a `.tableaux` directory beside the project's own files; and it needs `tablo` and
 `tabloio` on its `PATH` to validate the plan and draw the tableau. The plan adds files and commits and changes nothing
@@ -179,13 +107,21 @@ their options.
 ## The demonstration repository
 
 The piece shows real views of one invented project: the technical series' weather station as a project already under
-way with agents. The commercial series owes a builder of its own, in the manner of
-[`pieces/build-demo.sh`](../pieces/build-demo.sh), with fixed dates, sample identities at `example.org` and the
-released `tabloio`. It builds two states of one repository:
+way with agents. [`pieces/build-commercial-demo.sh`](../pieces/build-commercial-demo.sh) builds it, in the manner of
+the technical series' [`pieces/build-demo.sh`](../pieces/build-demo.sh), with fixed dates, sample identities at
+`example.org` and the `tabloio` on the `PATH`. It builds two states of one history:
 
-- before Tableaux, for `overwhelmed`, `lost` and `same-project`: about a dozen branches that agents made and a
-  history whose subjects say little;
-- after it adopts Tableaux, for every other scene: the software gate set with each gate's conditions; a developer
-  with a review owed, work ready and work that waits for a stated cause; agents as contributors at several gates,
-  with a person as reviewer at some and `reviewer: false` at others; and one task that carries an agent's commits
-  with their `Model:` trailer and the developer's `Reviewed:` commit.
+- `before`, for `overwhelmed`, `lost` and `same-project`: four weeks of work on a trunk and thirteen branches that
+  agents made, some merged and some left, under subjects that say little. One identity commits everything, as an
+  agent does when it works in a developer's session;
+- `after`, the default, for every other scene: the same history, then the day the project adopts Tableaux and three
+  days of work. The plan holds the software gate set with each gate's conditions, verbatim from SYNTAX.md, and ten
+  tasks. The root states an agent as contributor from `defined` to `integrate`, the developer as reviewer at `mockup`
+  and `design`, `reviewer: false` at the four gates between, and the developer as contributor at `validate` and
+  `release`. The developer's queue holds two reviews owed, one item of work ready and one that waits for a stated
+  requirement. The last three commits are an agent's hand-off to review, the developer's `Reviewed:` commit and the
+  agent's record.
+
+`tablo validate` exits 0 on the `after` state, and its audit states no error. The audit warns of every status as stale
+when it reads the repository on a day well after the builder's fixed dates, and of the one unmet requirement that the
+queue shows as work that waits; no scene shows the audit.
