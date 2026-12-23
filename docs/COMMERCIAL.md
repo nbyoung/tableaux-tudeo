@@ -10,7 +10,7 @@ The owner accepts the outline and the narration generally ([`RULINGS.md`](RULING
 while refining the scenes. The piece, [`pieces/c01-boss-your-agents.yaml`](../pieces/c01-boss-your-agents.yaml), is
 the one home of its aim, its scenes, their forms and pictures, the narration and the sources each scene cites. This
 document holds what the piece cannot say: the feeling each scene moves, where the narration departs from the owner's
-copy, the trial the call to act owes, and the scenes of a longer cut.
+copy, the trial the call to act owes, the scenes of a longer cut, and the evidence at the `function` gate.
 
 - [The arc](#the-arc)
 - [The owner's copy in the narration](#the-owners-copy-in-the-narration)
@@ -18,6 +18,7 @@ copy, the trial the call to act owes, and the scenes of a longer cut.
 - [Towards five minutes](#towards-five-minutes)
 - [Left to the technical series](#left-to-the-technical-series)
 - [The demonstration repository](#the-demonstration-repository)
+- [Evidence at function](#evidence-at-function)
 
 ## The arc
 
@@ -128,3 +129,17 @@ the technical series' [`pieces/build-demo.sh`](../pieces/build-demo.sh), with fi
 `tablo validate` exits 0 on the `after` state, and its audit states no error. The audit warns of every status as stale
 when it reads the repository on a day well after the builder's fixed dates, and of the one unmet requirement that the
 queue shows as work that waits; no scene shows the audit.
+
+## Evidence at function
+
+A cut from an empty cache on 2026-12-23, at commit `484779a`, renders all twelve scenes, each in its own form and at
+rendered fidelity: 176.2 s of 1920×1080 video with the synthetic voice. `tudeo check` states no error and no warning.
+
+- **Technology.** Tudeo at `40b8a63`, VHS 2.0.0, `tabloio` 0.3.0 and `tableaud` 0.2.1, on WSL with Chrome for Windows
+  as the browser.
+- **Unknown: other hosts.** No other host has cut the piece.
+- **Unknown: the light pages.** `pieces/serve-light.py` removes `tableaud`'s dark-scheme rules by their exact text. A
+  release of `tableaud` that words them otherwise returns the two browser scenes to dark, without an error.
+- **Unknown: the length.** The synthetic voice varies by a second or two between cuts, and the owner's recorded
+  narration at `implementation` sets each scene's length anew.
+- **Unknown: the call to act.** [The trial before release](#the-trial-before-release) has not run.
