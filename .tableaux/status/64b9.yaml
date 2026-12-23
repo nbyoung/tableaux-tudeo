@@ -1,4 +1,3 @@
-gate: function
+gate: design
 state: nominal
-reason: review
-note: Every scene stands at rendered fidelity; the piece awaits review at design
+note: Design accepted; the owner records the narration for implementation
