@@ -5,7 +5,6 @@ title: A plan that lives in Git
 series: tableaux-technical
 estimate: 3m
 pad: 0.6s
-voice: en_US-bryce-medium
 sources:
   - { id: tableaux, url: https://github.com/nbyoung/tableaux, commit: 1cabc00af0e65f0e43e6998e70a1a5b99b003225, paths: [README.md, SYNTAX.md] }
   - { id: tabloio, url: https://github.com/nbyoung/tabloio, commit: f17540ed7ba97c0787f3ace24f7f14478e13a3cd, paths: [README.md] }
@@ -122,8 +121,7 @@ scenes:
     fidelity: rendered
     visual:
       describe: "tableaud serve in a browser: the global tableau"
-      # The form has no session: the builder runs from the PATH (the cut script adds the pieces' directory).
-      serve: build-demo.sh demo >/dev/null 2>&1 && cd demo && tableaud serve -C . --addr 127.0.0.1:{port} --poll 0 --as ada@example.org
+      serve: sh $TUDEO_PIECE_DIR/build-demo.sh demo >/dev/null 2>&1 && cd demo && tableaud serve -C . --addr 127.0.0.1:{port} --poll 0 --as ada@example.org
       url: /tableau
     narration: |
       The same views appear on the command line with tabloio, and in a terminal with tablotui.
@@ -133,8 +131,7 @@ scenes:
     fidelity: rendered
     visual:
       describe: "tableaud serve in a browser: one task's view"
-      # The form has no session: the builder runs from the PATH (the cut script adds the pieces' directory).
-      serve: build-demo.sh demo >/dev/null 2>&1 && cd demo && tableaud serve -C . --addr 127.0.0.1:{port} --poll 0 --as ada@example.org
+      serve: sh $TUDEO_PIECE_DIR/build-demo.sh demo >/dev/null 2>&1 && cd demo && tableaud serve -C . --addr 127.0.0.1:{port} --poll 0 --as ada@example.org
       url: /task?task=9f31
     narration: |
       In a browser, tableaud shows them too.
@@ -142,7 +139,6 @@ scenes:
   - id: close
     form: text
     fidelity: rendered
-    voice: en_US-ljspeech-medium
     pad: 2s
     visual: { heading: The plan lives in Git, subheading: github.com/nbyoung/tableaux }
     narration: |
