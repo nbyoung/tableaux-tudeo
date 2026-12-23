@@ -4,16 +4,18 @@
 
 Legend: `tabloio gates`.
 
-| Id | Task | ❔…📝 ×0 | 📌 | 🔧 | 📐 | 🧱…🚀 ×0 |
-|---|---|:-:|:-:|:-:|:-:|:-:|
-| [`b3e7`](.tableaux/tasks/b3e7.yaml) | Tableaux series |  | 🟢 | 🤖 | 🤖👀 |  |
+| Id | Task | ❔ | 📝 | 📌 | 🔧…🚀 ×0 |
+|---|---|:-:|:-:|:-:|:-:|
+| [`b3e7`](.tableaux/tasks/b3e7.yaml) | **Tableaux series** | ⚪ | 🤖👀 | 🤖👀 |  |
+| [`64b9`](.tableaux/tasks/64b9.yaml) | &nbsp;&nbsp;Commercial piece, "Boss your agents in Git" | ⚪ | 🤖👀 | 🤖👀 |  |
 
-❔ undefined · 📝 defined · 📌 mockup · 🔧 function · 📐 design · 🧱 implementation · 🚀 release · 🟢 nominal · 🤖 an agent contributes · 👀 a reviewer accepts.
+❔ undefined · 📝 defined · 📌 mockup · 🔧 function · 🚀 release · ⚪ undefined · 🤖 an agent contributes · 👀 a reviewer accepts.
 
 ## Notes
 
 | Rows | Date | Note | From |
 |---|---|---|---|
-| `b3e7` | 2026-12-21 | M1 to M9 ruled as recommended (docs/RULINGS.md, 4c48015); the owner reviewed the mockup in df9ee4f |  |
+| `b3e7` | 2026-12-23 |  | rolled up from `64b9` Commercial piece, "Boss your agents in Git" |
+| `64b9` | 2026-12-23 |  |  |
 
 Command: `tabloio tableau --ref main --window 1 --level glance`
