@@ -1,0 +1,51 @@
+# Written by `tudeo voice`; commit it with the piece. The takes stay outside Git, in the takes directory.
+piece: c01-boss-your-agents
+scenes:
+  overwhelmed:
+    take: overwhelmed.2.wav
+    text: Are agents taking over your life? Perhaps you asked for it, to restart old side-projects. Perhaps, to make some new AI-driven money. Perhaps, to keep your job. Any way, the work didn't lighten. It multiplied.
+    final: true
+  lost:
+    take: lost.2.wav
+    text: Are you getting lost in all of the prompts, projects and productivity AI now mandates? Six sessions open. A dozen branches you did not name. Changes you approved faster than you could read them.
+    final: true
+  who-is-boss:
+    take: who-is-boss.2.wav
+    text: Who's the boss of your software development now?
+    final: true
+  turn:
+    take: turn.2.wav
+    text: Tableaux puts you back in control. It keeps one plan in your Git repository, beside the work. You and your agents read both.
+    final: true
+  table:
+    take: table.2.wav
+    text: 'A simple tabular format plans and tracks your project tasks across standard gates. Your tasks run down the side. The gates run across, the same for every task, from defined to release. One look shows where each task stands, who does the work, and who reviews at each gate: you, or an agent.'
+    final: true
+  next:
+    take: next.2.wav
+    text: 'So when six things want you at once, you ask one question: what do I do next? The answer comes from the plan and from Git''s history. First, the reviews you owe. Then, the work that is ready. Then, the work that waits, and why.'
+    final: true
+  brief:
+    take: brief.2.wav
+    text: 'Collaborate directly with agents through tools and workflows you''re already using: Git, your terminal, your agent''s own session. Hand the agent your existing repository or a new project brief. The agent names the tasks, applies the gates, and lists the conditions the work must meet.'
+    final: true
+  oversight:
+    take: oversight.2.wav
+    text: Inject the precise oversight required to achieve speed with confidence. The plan shows, gate by gate, where an agent's work passes on its own and where a person must review. You decide which is which, so your attention goes where the risks stand tallest.
+    final: true
+  accepted:
+    take: accepted.2.wav
+    text: And when the work is good, you say so, in one commit. The history shows what the agent did, and that the decision was yours. You each commit under your own name, just as with any collaborator.
+    final: true
+  try:
+    take: try.2.wav
+    text: Direct your agent to try Tableaux today, even on projects you've already started. Ask it to read the Tableaux documents, set up a plan for your repository, and record your work at the gates it has reached. Your code and your history stay as they are.
+    final: true
+  companion:
+    take: companion.2.wav
+    text: The accompanying videos show the steps, starting with a plan that lives in Git.
+    final: true
+  close:
+    take: close.2.wav
+    text: Boss your agents, not the other way around!
+    final: true
