@@ -1,0 +1,21 @@
+# tasks/64b9.yaml — the commercial piece
+title: Commercial piece, "Boss your agents in Git"
+description: >
+  A video of three to five minutes for the working developer who has lately
+  taken coding agents into their work, by ambition or by mandate. It names the
+  overwhelm, asks who is the boss, shows Tableaux put the developer back in
+  control, and asks them to direct their own agent to try Tableaux on a
+  project already started. It names the technical series once as the next
+  step. Out of scope: any instruction beyond that one prompt, any figure for
+  productivity, and every topic that does not serve the appeal.
+assignee: nbyoung@nbyoung.com
+parent: { id: "b3e7", order: 1 }
+references:
+  - { url: pieces/c01-boss-your-agents.yaml, text: The piece }
+  - { url: docs/COMMERCIAL.md, text: The commercial piece's outline }
+junctions:
+  defined:  { contributor: noreply@anthropic.com, model: claude-fable }
+  mockup:   { contributor: noreply@anthropic.com, model: claude-fable }
+  validate:
+    references:
+      - { url: docs/COMMERCIAL.md, text: The trial before release passes }
