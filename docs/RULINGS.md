@@ -20,3 +20,15 @@ raised, on 2026-12-21, each as recommended; M4, M8 and M9 meet Tudeo's designs a
 | M7 | How a piece's progress maps onto this repository's tasks | One task per piece under `b3e7`, created when its YAML first states scenes, passing the gates of Tudeo's description, § 15.3, with `b3e7`'s junctions inherited |
 | M8 | Where a vector scene's images live | Where they belong: a drawing names `../brand/emoji/…` and no copy lies beside the pieces. Tudeo resolves an image anywhere inside the workspace; the mockup's staging retires with Tudeo's vector form |
 | M9 | How a screen-capture scene starts its subject | As Tudeo's screen-capture design states: `serve` runs the builder through `$TUDEO_PIECE_DIR` in the shared session runner, and a browser scene carries no session block. The browser scenes take that form when the piece next changes; the mockup's `PATH` arrangement retires with Tudeo's screen-capture form |
+
+## Rulings at the commercial piece's outline
+
+The owner ruled on the commercial series' outline ([`COMMERCIAL.md`](COMMERCIAL.md)) on 2026-12-23.
+
+| # | Question | Ruling |
+|---|---|---|
+| C1 | The commercial series' extent | One piece, "Boss your agents in Git", three to five minutes long, for the working developer who has lately taken agents into their work; every scene serves the emotional narrative, and the piece cites the technical series briefly as the next step |
+| C2 | The narration's draft and its four departures from the owner's copy | Accepted generally, departures included. The owner edits the script while refining the scenes, in Tudeo's usual workflow |
+| C3 | The commercial piece's place in the plan | `b3e7` covers both series, and its description says so |
+| C4 | The technical series' name | `tableaux-technical` stays. The series' title may become more specific to its technical theme |
+| C5 | The prompt in the call to act | It asks the agent to install the Tableaux tools. A trial of that installation, planned in the outline, passes before the commercial series' release |

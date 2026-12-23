@@ -1,0 +1,47 @@
+# The author's stub for the commercial piece, not yet extracted. The goals bind the extraction; the scenes, with the
+# feeling each one moves and a draft of the narration, live in docs/COMMERCIAL.md.
+piece: c01-boss-your-agents
+title: Boss your agents in Git
+series: tableaux-commercial
+estimate: 3m
+goals:
+  aim: >
+    A working developer who has lately taken coding agents into their work, by ambition or by mandate, and feels
+    overwhelmed and lost among them, recognises that feeling, sees Tableaux put them back in charge, and directs
+    their own agent to try Tableaux on a project they have already started.
+  takeaways:
+    - I am not alone in feeling that the agents run my day
+    - One table in my repository shows every task, the gate it has reached and who does the work, an agent or me
+    - I choose, gate by gate, where an agent's work passes and where I look, and the history shows that the decision was mine
+    - My agent can set Tableaux up today on a project I have already started, and nothing I have changes
+  show:
+    - "The disorder of a project run by agents without a plan, as its own Git output shows it"
+    - "The same project's tableau in a browser as tableaud serves it: tasks down, gates from left to right, the marks for an agent's work, a person's work and a review"
+    - "The work queue and one agent's brief as tabloio draws them"
+    - "The Git log of one task: an agent's commits with the Model trailer, then the developer's Reviewed commit"
+  avoid:
+    - Any scene that explains without moving the viewer a step from overwhelm towards control
+    - Any slight on developers who chose agents, on developers who were told to use them, on their employers, or on the agents
+    - Any instruction beyond the one prompt the viewer gives their agent; the close names the technical series once
+    - Any figure for productivity, speed, cost or adoption, any testimonial and any named customer
+    - Any claim that Tableaux measures speed or productivity, or that it prevents an act; it records and audits
+    - Any claim that one command sets a project up; an agent reads the documents and writes the plan's files
+    - The gates' risks, the choice of gates, the task tree, subprojects, the blockage view and the audit; the technical series carries them
+  read:
+    - tableaux:README.md
+    - tableaux:SYNTAX.md
+    - tableaux:VIEWS.md
+    - tabloio:README.md
+    - tableaud:README.md
+open:
+  - "The opening states the viewer's experience of working with agents. No source supports it, so the narration speaks to the viewer and gives no figure"
+  - "The demonstration repository is invented: the technical series' weather station as a project already under way with agents, before and after it adopts Tableaux. The series owes a builder for both states, with sample identities at example.org"
+  - "The prompt in the call to act is shown as the viewer's words to their own agent; the session around it is invented"
+  - "No command starts a project yet (tableaux README.md, Owners). An agent adopts Tableaux by reading README.md and SYNTAX.md and writing the files, and it needs tablo and tabloio installed to validate and to show the tableau"
+  - "The prompt in the call to act asks the agent to install the tools, which no trial has yet tested; the trial in docs/COMMERCIAL.md, The trial before release, passes before the piece completes validate"
+  - "The gates are standard in the sense that SYNTAX.md publishes one software gate set for projects to copy; no outside body sets them"
+  - "The Tableaux language states a major version of 0, so the piece promises no stability"
+sources:
+  - { id: tableaux, commit: 008baf60c2547921d09182a3b1cb3841cc67a911, paths: [README.md, SYNTAX.md, VIEWS.md] }
+  - { id: tabloio, commit: f17540ed7ba97c0787f3ace24f7f14478e13a3cd, paths: [README.md] }
+  - { id: tableaud, commit: 129cfa9f79574ae39186a0617bae378a77f4ead1, paths: [README.md] }

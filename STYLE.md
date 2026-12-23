@@ -1,11 +1,11 @@
-# Tableaux series style
+# Tableaux programme style
 
-The author's rules for how the Tableaux series presents its subject. Extraction and refinement follow them in every
-piece, and the series' house-style field names this file once Tudeo's schema offers one.
+The author's rules for how every series of the Tableaux programme presents its subject. Extraction and refinement
+follow them in every piece, and each series file names this file as its house style.
 
 ## Gates
 
-- **No ladder.** The series never calls the gates a ladder, their order rungs, or a task's progress a climb. The name
+- **No ladder.** No series calls the gates a ladder, their order rungs, or a task's progress a climb. The name
   *gate* comes from a human-scale, physical mechanism that controls passage, and the narration and visuals keep to
   that image.
 - **Left to right.** The first visual introduction of the gates orders them from left to right, as Tableaux's own

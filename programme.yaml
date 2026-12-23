@@ -8,5 +8,7 @@ sources:
   - { id: tabloio, url: https://github.com/nbyoung/tabloio }
   - { id: tablotui, url: https://github.com/nbyoung/tablotui }
   - { id: tableaud, url: https://github.com/nbyoung/tableaud }
+# In viewing order: the commercial series gives the reason to try Tableaux, and the technical series the instruction.
 series:
+  - tableaux-commercial
   - tableaux-technical

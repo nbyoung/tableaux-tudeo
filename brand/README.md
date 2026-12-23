@@ -2,6 +2,7 @@
 
 - `logo-flat.svg` and `logo-flat-dark.svg`: the Tableaux flat lockups, verbatim from `brand/assets/` in
   [`nbyoung/tableaux`](https://github.com/nbyoung/tableaux) at commit `008baf6`. The first's ink follows the reader's
-  colour scheme through a media query; the second's ink is fixed at Rule Ink's dark value (`#E6E6E3`). The technical
-  series' brand names the second, because the SVG decoder in `ffmpeg` ignores the media query.
+  colour scheme through a media query; the second's ink is fixed at Rule Ink's dark value (`#E6E6E3`). The programme's
+  brand names the second, because both series take the dark ground and the SVG decoder in `ffmpeg` ignores the media
+  query.
 - `emoji/`: the gates' Fluent Emoji images, with their licence.

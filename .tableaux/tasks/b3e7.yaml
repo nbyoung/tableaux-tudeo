@@ -1,16 +1,19 @@
 # tasks/b3e7.yaml — the root task
 title: Tableaux series
 description: >
-  The first series, a technical series on Tableaux for practitioners, produced
-  with Tudeo in this repository. The first piece presents a plan that lives in
-  Git, over a small demonstration repository that tabloio operates. Each piece
-  becomes a task under this one, and a piece's progress maps onto the gates as
+  The video series on Tableaux, produced with Tudeo in this repository: a
+  technical series, which instructs practitioners, and a commercial series of
+  one piece, which gives a developer who works with agents a reason to try
+  Tableaux. The technical series opens with a plan that lives in Git, over a
+  small demonstration repository that tabloio operates. Each piece of either
+  series becomes a task under this one, and a piece's progress maps onto the gates as
   the Tudeo description's section 15.3 states. Out of scope: publication to a
   video host. Agents contribute at the gates the junctions name; the owner
   reviews where they say, and every piece inherits them.
 assignee: nbyoung@nbyoung.com
 references:
   - { url: STYLE.md, text: The series' rules }
+  - { url: docs/COMMERCIAL.md, text: The commercial piece's outline }
   - { url: "https://github.com/nbyoung/tudeo/blob/main/docs/DESCRIPTION.md", text: The Tudeo description }
   - { url: "https://github.com/nbyoung/tableaux", text: Tableaux }
 junctions:

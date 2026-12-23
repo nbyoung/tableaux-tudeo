@@ -4,6 +4,20 @@ The production repository for the Tableaux video programme, made with [Tudeo](ht
 holds the programme's YAML: the programme itself, its brand and themes in `motifs/`, its series and its pieces. Tudeo
 cuts the pieces into video.
 
+## Series
+
+The programme holds two series, side by side under one brand, one theme and one house style, [`STYLE.md`](STYLE.md):
+
+| Series | Purpose | Series file | Pieces |
+|---|---|---|---|
+| `tableaux-commercial`, *Why Tableaux* | One piece that gives a developer who works with agents a reason to try Tableaux; it instructs in nothing | [`series/tableaux-commercial.yaml`](series/tableaux-commercial.yaml) | `pieces/c01-…` |
+| `tableaux-technical`, *Tableaux, for practitioners* | Instructs practitioners in the method and its tools | [`series/tableaux-technical.yaml`](series/tableaux-technical.yaml) | `pieces/t01-…` onwards |
+
+A piece's name begins with its series' letter and its number in that series, and every piece lies in `pieces/`, where
+the series share the drawings in `pieces/diagrams/`. `pieces/build-demo.sh` builds the technical series' demonstration
+repository. [`docs/COMMERCIAL.md`](docs/COMMERCIAL.md) outlines the commercial piece, which stands as a stub until its
+scenes are written.
+
 Cuts stay in `cuts/`, which Git ignores, and recorded takes live outside Git in a backed-up media directory that each
 machine's Tudeo configuration names.
 
@@ -26,6 +40,6 @@ Each tool's release page also offers a prebuilt binary
 ([tabloio](https://github.com/nbyoung/tabloio/releases), [tableaud](https://github.com/nbyoung/tableaud/releases)).
 Both need `git` on the `PATH`.
 
-The owner's rulings on the series live in [`docs/RULINGS.md`](docs/RULINGS.md).
+The owner's rulings on both series live in [`docs/RULINGS.md`](docs/RULINGS.md).
 
 The repository carries the MIT licence; see [`LICENSE`](LICENSE).

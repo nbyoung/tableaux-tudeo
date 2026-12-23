@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nbyoung/tudeo/main/schemas/1/series.schema.json
+# The commercial series: one piece, which gives a developer a reason to try Tableaux and leaves every instruction to
+# the technical series. docs/COMMERCIAL.md outlines it. The list of pieces gains the piece when its task exists
+# (docs/RULINGS.md, M1); until then the stub names this series itself. The series takes the technical series' theme
+# and voice for its scratch cuts; its own look and the voice of the released piece are trade-offs for its mockup
+# (M2 and M3 rule the technical series only).
+series: tableaux-commercial
+title: Why Tableaux
+theme: tableaux-technical
+voice: en_US-bryce-medium
+audience: Working software developers who have lately taken coding agents into their work, by their own ambition or by their employer's mandate, and have not met Tableaux
+thread: One project already under way with agents, on the day it adopts Tableaux
+style: STYLE.md
