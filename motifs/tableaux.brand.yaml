@@ -16,3 +16,9 @@ colours:
   at-risk-yellow:       '#F8CA4D'
   stalled-red:          '#CF253E'
   stalled-red-dark:     '#EC6A7A'
+  # For the commercial series' light ground: darker hues that a program's output can carry as text on Sheet Paper.
+  terminal-green:       '#1E6B3C'
+  terminal-yellow:      '#7A5200'
+  terminal-blue:        '#1F4E9E'
+  terminal-cyan:        '#0F6670'
+  terminal-grey:        '#5D6066'

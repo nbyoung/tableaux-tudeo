@@ -34,3 +34,5 @@ The owner ruled on the commercial series' outline ([`COMMERCIAL.md`](COMMERCIAL.
 | C5 | The prompt in the call to act | It asks the agent to install the Tableaux tools. A trial of that installation, planned in the outline, passes before the commercial series' release |
 | C6 | Model names in the demonstration | The demonstration repository names Claude models, in its junctions and its `Model:` trailers, and the piece shows them |
 | C7 | The closing card | It reads "Boss your agents now!", while the narration keeps the copy's last line, "Boss your agents, not the other way around!" |
+| C8 | The commercial series' look | Dark on light, the inverse of the technical series' theme |
+| C9 | The piece's voice | The synthetic voice serves until the implementation gate, where the owner records the narration |

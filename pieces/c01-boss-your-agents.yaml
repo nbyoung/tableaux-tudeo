@@ -40,7 +40,7 @@ open:
   - "The prompt in the call to act is shown as the viewer's words to their own agent; the session around it is invented, and the table beneath it is the first rows of tabloio tableau --text --width 96 on the builder's repository"
   - "No command starts a project yet (tableaux README.md, Owners). An agent adopts Tableaux by reading README.md and SYNTAX.md and writing the files, and it needs tablo and tabloio installed to validate and to show the tableau"
   - "The prompt in the call to act asks the agent to install the tools, which no trial has yet tested; the trial in docs/COMMERCIAL.md, The trial before release, passes before the piece completes validate"
-  - "The capture of the first technical piece's title card is simulated: a drawing in the brand's light colours, while the piece itself takes the dark ground"
+  - "The capture of the first technical piece's title card is simulated: a drawing in that piece's colours"
   - "The gates are standard in the sense that SYNTAX.md publishes one software gate set for projects to copy; no outside body sets them"
   - "The Tableaux language states a major version of 0, so the piece promises no stability"
 sources:
@@ -114,7 +114,7 @@ scenes:
     fidelity: rendered
     visual:
       describe: "tableaud serve in a browser: the tableau of the weather station, every task and every gate"
-      serve: sh $TUDEO_PIECE_DIR/build-commercial-demo.sh demo >/dev/null 2>&1 && cd demo && tableaud serve -C . --addr 127.0.0.1:{port} --poll 0 --as ada@example.org
+      serve: sh $TUDEO_PIECE_DIR/build-commercial-demo.sh demo >/dev/null 2>&1 && cd demo && python3 $TUDEO_PIECE_DIR/serve-light.py {port} -C . --poll 0 --as ada@example.org
       url: /tableau?level=glance&open=a1c0,4e2b
     cites: [tableaux:README.md, tableaux:VIEWS.md, tableaud:README.md]
     narration: |
@@ -178,7 +178,7 @@ scenes:
     fidelity: rendered
     visual:
       describe: "tableaud serve in a browser: the tableau on the sensor node's branch, with every junction's mark, an agent alone or an agent and a reviewer"
-      serve: sh $TUDEO_PIECE_DIR/build-commercial-demo.sh demo >/dev/null 2>&1 && cd demo && tableaud serve -C . --addr 127.0.0.1:{port} --poll 0 --as ada@example.org
+      serve: sh $TUDEO_PIECE_DIR/build-commercial-demo.sh demo >/dev/null 2>&1 && cd demo && python3 $TUDEO_PIECE_DIR/serve-light.py {port} -C . --poll 0 --as ada@example.org
       url: /context?task=4e2b&historical=on
     cites: [tableaux:README.md, tableaud:README.md]
     narration: |
@@ -230,15 +230,17 @@ scenes:
     form: vector
     fidelity: rendered
     visual:
-      describe: "The first technical piece's title card, A plan that lives in Git, inset in its light theme as a player shows it"
+      describe: "The first technical piece's title card, A plan that lives in Git, inset in its dark theme as a player shows it"
       source: diagrams/technical-title.svg
     narration: |
       The accompanying videos show the steps, starting with a plan that lives in Git.
 
   - id: close
-    form: text
+    form: vector
     fidelity: rendered
     pad: 2s
-    visual: { heading: "Boss your agents now!", subheading: github.com/nbyoung/tableaux }
+    visual:
+      describe: "The closing card: the Tableaux mark, Boss your agents now! and github.com/nbyoung/tableaux"
+      source: diagrams/commercial-close.svg
     narration: |
       Boss your agents, not the other way around!

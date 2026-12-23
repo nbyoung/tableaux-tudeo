@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/nbyoung/tudeo/main/schemas/1/theme.schema.json
+# The commercial series' theme, dark on light: the inverse of the technical series' theme, slot by slot
+# (docs/RULINGS.md, C8). The palette is the sixteen ANSI colours, the bright eight repeating the first. No card carries
+# the brand's lockup, which is drawn for a dark ground; the closing card is a drawing with the mark in the dark ink.
+theme: tableaux-commercial
+brand: tableaux
+background: sheet-paper
+text: rule-ink
+heading: rule-ink
+emphasis: provenance-plum
+muted: rule-ink
+rule: rule-ink
+panel: sheet-paper
+contrast: high
+framing: { margin: 6%, logo: none }
+terminal:
+  background: sheet-paper
+  text: rule-ink
+  prompt: provenance-plum
+  palette:
+    [rule-ink, stalled-red, terminal-green, terminal-yellow, terminal-blue, provenance-plum, terminal-cyan, terminal-grey,
+     rule-ink, stalled-red, terminal-green, terminal-yellow, terminal-blue, provenance-plum, terminal-cyan, terminal-grey]

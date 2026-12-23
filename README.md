@@ -6,7 +6,8 @@ cuts the pieces into video.
 
 ## Series
 
-The programme holds two series, side by side under one brand, one theme and one house style, [`STYLE.md`](STYLE.md):
+The programme holds two series, side by side under one brand and one house style, [`STYLE.md`](STYLE.md); each has its
+theme in `motifs/`, light for the commercial series and dark for the technical:
 
 | Series | Purpose | Series file | Pieces |
 |---|---|---|---|
@@ -29,7 +30,8 @@ by URL and commit.
 ## Tools
 
 A cut needs [Tudeo](https://github.com/nbyoung/tudeo), installed as its README's "Installing" section states. The pieces'
-terminal and browser scenes also run two Tableaux tools: `tabloio`, which the two builders use to build the
+terminal and browser scenes also run two Tableaux tools (and the commercial piece's browser scenes Python 3, for
+`pieces/serve-light.py`): `tabloio`, which the two builders use to build the
 demonstration repositories, and `tableaud`, which serves each to the browser. With Go 1.27 or later:
 
 ```sh
