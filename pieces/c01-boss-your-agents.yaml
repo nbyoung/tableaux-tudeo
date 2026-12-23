@@ -17,12 +17,13 @@ goals:
   show:
     - "The disorder of a project run by agents without a plan, as its own Git output shows it"
     - "The same project's tableau in a browser as tableaud serves it: tasks down, gates from left to right, the marks for an agent's work, a person's work and a review"
-    - "The work queue and one agent's brief as tabloio draws them"
+    - "The work queue as tabloio draws it"
+    - "The plan an agent writes: the tasks it names, and a gate with the conditions the work must meet"
     - "The Git log of one task: an agent's commits with the Model trailer, then the developer's Reviewed commit"
   avoid:
     - Any scene that explains without moving the viewer a step from overwhelm towards control
     - Any slight on developers who chose agents, on developers who were told to use them, on their employers, or on the agents
-    - Any instruction beyond the one prompt the viewer gives their agent; the close names the technical series once
+    - Any instruction beyond the one prompt the viewer gives their agent; `companion` points to the technical series once
     - Any figure for productivity, speed, cost or adoption, any testimonial and any named customer
     - Any claim that Tableaux measures speed or productivity, or that it prevents an act; it records and audits
     - Any claim that one command sets a project up; an agent reads the documents and writes the plan's files
@@ -39,6 +40,7 @@ open:
   - "The prompt in the call to act is shown as the viewer's words to their own agent; the session around it is invented, and the table beneath it is the first rows of tabloio tableau --text --width 96 on the builder's repository"
   - "No command starts a project yet (tableaux README.md, Owners). An agent adopts Tableaux by reading README.md and SYNTAX.md and writing the files, and it needs tablo and tabloio installed to validate and to show the tableau"
   - "The prompt in the call to act asks the agent to install the tools, which no trial has yet tested; the trial in docs/COMMERCIAL.md, The trial before release, passes before the piece completes validate"
+  - "The capture of the first technical piece's title card is simulated: a drawing in the brand's light colours, while the piece itself takes the dark ground"
   - "The gates are standard in the sense that SYNTAX.md publishes one software gate set for projects to copy; no outside body sets them"
   - "The Tableaux language states a major version of 0, so the piece promises no stability"
 sources:
@@ -74,8 +76,8 @@ scenes:
         - wait: 3s
     narration: |
       Are agents taking over your life? Perhaps you asked for it,
-      to restart old side-projects. Perhaps, to make new money. Perhaps, to keep your job.
-      Either way, the work didn't lighten. It multiplied.
+      to restart old side-projects. Perhaps, to make some new AI-driven money. Perhaps, to keep your job.
+      Any way, the work didn't lighten. It multiplied.
 
   - id: lost
     form: terminal-interactive
@@ -135,16 +137,37 @@ scenes:
       The answer comes from the plan and from Git's history.
       First, the reviews you owe. Then, the work that is ready. Then, the work that waits, and why.
 
+  # The request is the viewer's words; each command's output is copied from the builder's repository.
   - id: brief
-    form: terminal-interactive
+    form: terminal-static
     fidelity: rendered
     visual:
-      session: *after
-      steps:
-        - wait: 5s
-        - type: tabloio queue --person agent@example.org --brief 3c5d unit | head -23
-        - wait: 3s
-    cites: [tableaux:VIEWS.md, tableaux:README.md, tabloio:README.md]
+      lines:
+        - "> Here is my weather station. Plan it in Tableaux."
+        - ""
+        - "$ grep -h ^title: .tableaux/tasks/*.yaml"
+        - "title: Dashboard charts"
+        - "title: Sensor node"
+        - "title: Sleep schedule"
+        - "title: Gateway"
+        - "title: LoRa receiver"
+        - "title: Weather station"
+        - "title: Uplink retry"
+        - "title: Readings store"
+        - "title: Battery curve"
+        - "title: Mast trial"
+        - ""
+        - "$ grep -A 8 'key: validate' .tableaux/gates.yaml"
+        - "  - key: validate"
+        - "    symbol: 🌍"
+        - "    name: Validation"
+        - "    criteria: Passes user and field tests"
+        - "    risk: The verified solution does not serve its users' needs under real conditions"
+        - "    conditions:"
+        - "      - Every field evaluation criterion passes under its specified conditions and use cases"
+        - "      - Representative users or operators, not only the contributors, carry out or witness the evaluation"
+        - "      - The evaluated artefacts are the release candidate, identified by version"
+    cites: [tableaux:README.md, tableaux:SYNTAX.md]
     narration: |
       Collaborate directly with agents through tools and workflows you're already using:
       Git, your terminal, your agent's own session. Hand the agent your existing repository or a new project brief.
@@ -159,7 +182,7 @@ scenes:
       url: /context?task=4e2b&historical=on
     cites: [tableaux:README.md, tableaud:README.md]
     narration: |
-      Apply the precise oversight required to achieve speed with confidence.
+      Inject the precise oversight required to achieve speed with confidence.
       The plan shows, gate by gate, where an agent's work passes on its own and where a person must review.
       You decide which is which, so your attention goes where the risks stand tallest.
 
@@ -170,13 +193,13 @@ scenes:
       session: *after
       steps:
         - wait: 0.6s
-        - type: git log -3
+        - type: git log -3 --skip 1
         - wait: 3s
     cites: [tableaux:README.md, tableaux:SYNTAX.md]
     narration: |
       And when the work is good, you say so, in one commit.
       The history shows what the agent did, and that the decision was yours.
-      You each commit under your own name, just as with any other collaborator.
+      You each commit under your own name, just as with any collaborator.
 
   - id: try
     form: terminal-static
@@ -188,20 +211,29 @@ scenes:
         - "> Add a task for each piece of work in progress and record each at the gate it has reached."
         - "> Validate the plan and show me the tableau."
         - ""
-        - "┌──────┬─────────────────────┬───────┬──────┬──────┬────┬──────┬────┬────┬────┬────┬────┐"
-        - "│ Id   │ Task                │ ❔ ×0 │  📝  │  📌  │ 🔧 │  📐  │ 🧱 │ 📏 │ 🔗 │ 🌍 │ 🚀 │"
-        - "├──────┼─────────────────────┼───────┼──────┼──────┼────┼──────┼────┼────┼────┼────┼────┤"
-        - "│ a1c0 │ *Weather station*   │       │ 🟢👓 │ 🤖👀 │ 🤖 │ 🤖👀 │ 🤖 │ 🤖 │ 🤖 │ 🧑 │ 🧑 │"
-        - "│ 4e2b │   *Sensor node* (3) │       │ 🟢👓 │ 🤖👀 │ 🤖 │ 🤖👀 │ 🤖 │ 🤖 │ 🤖 │ 🧑 │ 🧑 │"
-        - "│ 7b2e │   *Gateway* (2)     │       │      │      │ 🟢 │ 🤖👀 │ 🤖 │ 🤖 │ 🤖 │ 🧑 │ 🧑 │"
-        - "│ 3c5d │   Dashboard charts  │       │      │      │    │      │ 🟢 │ 🤖 │ 🤖 │ 🧑 │ 🧑 │"
-        - "│ f2a8 │   Mast trial        │       │  🟢  │  —   │ —  │  —   │ —  │ —  │ —  │ 🧑 │ 🧑 │"
-        - "└──────┴─────────────────────┴───────┴──────┴──────┴────┴──────┴────┴────┴────┴────┴────┘"
+        - "┌──────┬─────────────────────┬───────┬──────┬──────┬────┬──────┬────┬──────┬────┬────┬────┐"
+        - "│ Id   │ Task                │ ❔ ×0 │  📝  │  📌  │ 🔧 │  📐  │ 🧱 │  📏  │ 🔗 │ 🌍 │ 🚀 │"
+        - "├──────┼─────────────────────┼───────┼──────┼──────┼────┼──────┼────┼──────┼────┼────┼────┤"
+        - "│ a1c0 │ *Weather station*   │       │ 🟢👓 │ 🤖👀 │ 🤖 │ 🤖👀 │ 🤖 │  🤖  │ 🤖 │ 🧑 │ 🧑 │"
+        - "│ 4e2b │   *Sensor node* (3) │       │ 🟢👓 │ 🤖👀 │ 🤖 │ 🤖👀 │ 🤖 │  🤖  │ 🤖 │ 🧑 │ 🧑 │"
+        - "│ 7b2e │   *Gateway* (2)     │       │      │      │ 🟢 │ 🤖👀 │ 🤖 │  🤖  │ 🤖 │ 🧑 │ 🧑 │"
+        - "│ 3c5d │   Dashboard charts  │       │      │      │    │      │ 🟢 │ 🤖👀 │ 🤖 │ 🧑 │ 🧑 │"
+        - "│ f2a8 │   Mast trial        │       │      │      │    │      │    │      │ 🟢 │ 🧑 │ 🧑 │"
+        - "└──────┴─────────────────────┴───────┴──────┴──────┴────┴──────┴────┴──────┴────┴────┴────┘"
     cites: [tableaux:README.md, tableaux:SYNTAX.md]
     narration: |
       Direct your agent to try Tableaux today, even on projects you've already started.
       Ask it to read the Tableaux documents, set up a plan for your repository, and record your work at the gates it has reached.
       Your code and your history stay as they are.
+
+  - id: companion
+    form: vector
+    fidelity: rendered
+    visual:
+      describe: "The first technical piece's title card, A plan that lives in Git, inset in its light theme as a player shows it"
+      source: diagrams/technical-title.svg
+    narration: |
+      The accompanying videos show the steps, starting with a plan that lives in Git.
 
   - id: close
     form: text
@@ -209,5 +241,4 @@ scenes:
     pad: 2s
     visual: { heading: "Boss your agents now!", subheading: github.com/nbyoung/tableaux }
     narration: |
-      The technical series shows each step, starting with a plan that lives in Git.
       Boss your agents, not the other way around!

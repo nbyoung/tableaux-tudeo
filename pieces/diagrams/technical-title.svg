@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A simulated capture of the first technical piece's title card (t01, scene title) in a player. The card takes the
+     brand's light ground, so it stands out from the commercial piece's dark one. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1690" height="950" viewBox="0 0 1690 950">
+  <rect x="185" y="60" width="1320" height="830" rx="18" fill="#F1F1EC"/>
+  <g transform="translate(285 215) scale(5) translate(-35.27795 -148.16667)">
+    <path fill="#1C1D1F" d="m 40.569617,148.16667 v 5.29166 H 35.27795 l 1.763717,3.52795 h 3.52795 v 15.875 l 3.527433,1.76372 v -17.63872 h 17.639233 l -1.764233,-3.52795 h -15.875 v -3.52795 z"/>
+    <circle fill="#5FD295" cx="52.916668" cy="165.80556" r="7.0555558"/>
+  </g>
+  <text x="281" y="495" font-family="DejaVu Sans" font-weight="bold" font-size="80" fill="#1C1D1F">A plan that lives in Git</text>
+  <text x="285" y="575" font-family="DejaVu Sans" font-size="44" fill="#663D80">Tableaux, part 1</text>
+  <path d="M 285 782 v 44 l 38 -22 z" fill="#1C1D1F"/>
+  <rect x="355" y="800" width="1050" height="8" rx="4" fill="#1C1D1F" fill-opacity="0.25"/>
+  <circle cx="359" cy="804" r="12" fill="#663D80"/>
+</svg>

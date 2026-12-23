@@ -37,21 +37,24 @@ project, in order.
 | 8 | `oversight` | Command | Confidence: nothing that matters passes unseen |
 | 9 | `accepted` | Confidence | Ownership: the decision is on record as the developer's |
 | 10 | `try` | Ownership | Resolve: a small, safe act today |
-| 11 | `close` | Resolve | Rallied |
+| 11 | `companion` | Resolve | Reassurance: the steps are there to follow |
+| 12 | `close` | Reassurance | Rallied |
 
-The product appears within a minute, and the viewer has seen the table, the queue and the brief by two minutes.
+The product appears within a minute, and the viewer has seen the table, the queue and the plan's files by two minutes.
 `overwhelmed` and `lost` state the viewer's experience, which no source supports; the piece lists that under `open`.
 
 ## The owner's copy in the narration
 
-Every sentence of the copy is spoken. The narration departs from its wording in four places:
+The owner replaces the copy's opening question with "Are agents taking over your life?" and opens its oversight line
+with "Inject" in place of "Apply" while refining the script; the rest of the copy is spoken. The narration departs
+from the copy's wording in four more places:
 
 | The copy | The narration | Reason |
 |---|---|---|
-| "…and "productivity" gains AI now mandates?" | The same words, without the quotation marks | A voice cannot speak the marks, and a sneer in their place slights the viewer whose employer set the mandate |
+| "…and "productivity" gains AI now mandates?" | "…and productivity AI now mandates?", without the quotation marks | A voice cannot speak the marks, and a sneer in their place slights the viewer whose employer set the mandate |
 | "Tableaux puts you back in control through a simple tabular format that plans and tracks your project tasks across across standard gates." | Two sentences, "Tableaux puts you back in control." over the title and "A simple tabular format plans and tracks your project tasks across standard gates." over the table, with one "across" | The promise lands on the title, and the description on the picture it describes |
 | "…through tools and workflows you're already using." | The same, then "Git, your terminal, your agent's own session" | The list says which tools the line means; the Tableaux commands themselves are new to the viewer |
-| The copy ends on its last line | "The technical series shows each step, starting with a plan that lives in Git." stands before it | The piece names the next step once, and the owner's line stays last |
+| The copy ends on its last line | "The accompanying videos show the steps, starting with a plan that lives in Git." stands before it, in a scene of its own | The piece names the next step once, and the owner's line stays last |
 
 ## The call to act
 
@@ -118,7 +121,7 @@ the technical series' [`pieces/build-demo.sh`](../pieces/build-demo.sh), with fi
   days of work. The plan holds the software gate set with each gate's conditions, verbatim from SYNTAX.md, and ten
   tasks. The root states an agent as contributor from `defined` to `integrate`, the developer as reviewer at `mockup`
   and `design`, `reviewer: false` at the four gates between, and the developer as contributor at `validate` and
-  `release`. The developer's queue holds two reviews owed, one item of work ready and one that waits for a stated
+  `release`. A second agent reviews one task's unit tests. The developer's queue holds two reviews owed, one item of work ready and one that waits for a stated
   requirement. The last three commits are an agent's hand-off to review, the developer's `Reviewed:` commit and the
   agent's record.
 

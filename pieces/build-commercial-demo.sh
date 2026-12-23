@@ -117,6 +117,7 @@ Y
 put .tableaux/agents.yaml <<'Y'
 agents:
   - agent@example.org
+  - checker@example.org
 Y
 # The software gate set, verbatim from SYNTAX.md of https://github.com/nbyoung/tableaux at commit 008baf6.
 put .tableaux/gates.yaml <<'Y'
@@ -276,7 +277,8 @@ reasons:
   - { key: review,     symbol: 👓, synopsis: The work waits for its reviewer }
 Y
 # The root states who works and who reviews at each gate, and every task inherits it: an agent does the work, Ada
-# reviews the mockup and the design, the gates between pass on the agent's tests, and Ada validates and releases.
+# reviews the mockup and the design, the gates between pass on the agent's tests, and Ada validates and releases. A second agent reviews one task's unit
+# tests.
 put .tableaux/tasks/a1c0.yaml <<'Y'
 title: Weather station
 description: >
@@ -354,6 +356,8 @@ description: A web page on the gateway that charts the last week of readings and
 assignee: ada@example.org
 references:
   - { url: dashboard/charts.js }
+junctions:
+  unit: { reviewer: checker@example.org }
 parent: { id: "a1c0", order: 3 }
 Y
 put .tableaux/tasks/f2a8.yaml <<'Y'
@@ -362,13 +366,6 @@ description: Two weeks of readings from the node on its mast, compared with a re
 assignee: ada@example.org
 requires:
   - { id: "c07d", from: integrate, to: validate, text: Firmware that keeps its uplink }
-junctions:
-  mockup:         { applies: false }
-  function:       { applies: false }
-  design:         { applies: false }
-  implementation: { applies: false }
-  unit:           { applies: false }
-  integrate:      { applies: false }
 parent: { id: "a1c0", order: 4 }
 Y
 commit -m 'Plan the weather station in Tableaux' -m 'Co-Authored-By: Agent <agent@example.org>'
@@ -381,7 +378,9 @@ Reviewed: 3c5d mockup
 Reviewed: 3c5d design
 Reviewed: 9c44 mockup
 Reviewed: c07d mockup
-Reviewed: e81b mockup'
+Reviewed: e81b mockup
+Reviewed: f2a8 mockup
+Reviewed: f2a8 design'
 who agent; M=claude-sonnet-5-5
 on 2026-12-01 13; tio record d3a6 --gate integrate --state nominal --model $M --note 'The migration runs on a copy of the live database'
 on 2026-12-01 14; tio record 3c5d --gate implementation --state nominal --model $M --note 'The charts draw a week and mark the gaps'
@@ -389,7 +388,7 @@ on 2026-12-01 15; tio record 9c44 --gate function --state nominal --model $M --n
 on 2026-12-01 16; tio record c07d --gate function --state nominal --model $M --note 'One packet in ten still drops at 800 ms'
 on 2026-12-01 17; tio record e81b --gate function --state nominal --model $M --note 'Calibrated on one cell only'
 on 2026-12-01 18; tio record 5a1f --gate defined --state nominal --model $M
-on 2026-12-01 19; tio record f2a8 --gate defined --state nominal --model $M
+on 2026-12-01 19; tio record f2a8 --gate integrate --state nominal --model $M --note 'The mast and the reference station stand ready'
 
 # --- the days that follow -------------------------------------------------------------------------------------------------
 M=claude-opus-5-5
