@@ -1,3 +1,2 @@
-gate: mockup
+gate: function
 state: nominal
-note: "Mockup accepted; next, evidence for function: every scene renders in its own form"
