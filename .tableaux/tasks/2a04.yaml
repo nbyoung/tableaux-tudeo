@@ -1,0 +1,12 @@
+title: Technical piece 2, "One task passes its gates"
+description: >
+  A video of about three minutes that continues the technical series after "A
+  plan that lives in Git". It follows one task of the demonstration project
+  through its gates and shows what each pass leaves in Git: the status file, the
+  commit that records it, the review and the status a parent derives from its
+  children. Out of scope: the physical gates, subprojects and recursive
+  junctions, and who may do what, which the third piece shows.
+assignee: nbyoung@nbyoung.com
+references:
+  - { url: pieces/t02-passes-gates.yaml, text: The piece }
+parent: { id: "b3e7", order: 3 }
