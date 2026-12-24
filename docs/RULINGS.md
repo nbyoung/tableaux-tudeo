@@ -37,3 +37,4 @@ The owner ruled on the commercial series' outline ([`COMMERCIAL.md`](COMMERCIAL.
 | C8 | The commercial series' look | Dark on light, the inverse of the technical series' theme |
 | C9 | The piece's voice | The synthetic voice serves until the implementation gate, where the owner records the narration |
 | C10 | When the install trial runs | After the owner refines `t01` and `t02` (ruled 2026-12-24). The trial stays a condition of the piece's `validate` gate, so that gate waits too |
+| C11 | `t01`'s title | "A plan that lives in Git" stays (ruled 2026-12-24); the commercial piece shows its title card and its narration names it |

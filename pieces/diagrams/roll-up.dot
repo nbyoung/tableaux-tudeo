@@ -1,0 +1,31 @@
+// A parent's derived status (t02, scene roll-up), as build-demo.sh's repository holds it: the sensor node 4e2b takes the
+// earliest gate among its children and the most severe state there. Each state's colour is the series' literal value.
+digraph roll_up {
+  rankdir=TB;
+  graph [nodesep=1.6, ranksep=1.1];
+  node [shape=plain];
+  edge [arrowsize=0.8, penwidth=2];
+
+  station [style="", label=<<TABLE BORDER="2" CELLBORDER="0" STYLE="DASHED,ROUNDED" CELLSPACING="0" CELLPADDING="14">
+    <TR><TD ALIGN="RIGHT"><B>4e2b</B></TD><TD ALIGN="LEFT">Sensor node</TD></TR>
+    <TR><TD FIXEDSIZE="TRUE" WIDTH="90" HEIGHT="90"><IMG SRC="../brand/emoji/mockup.svg" SCALE="TRUE"/></TD>
+        <TD ALIGN="LEFT">Mockup<BR ALIGN="LEFT"/><FONT COLOR="#5FD295">● </FONT>nominal<BR ALIGN="LEFT"/></TD></TR>
+    <TR><TD COLSPAN="2">derived, never stored</TD></TR>
+  </TABLE>>];
+
+  sensor [style="", label=<<TABLE BORDER="2" CELLBORDER="0" STYLE="ROUNDED" CELLSPACING="0" CELLPADDING="14">
+    <TR><TD ALIGN="RIGHT"><B>9f31</B></TD><TD ALIGN="LEFT">Sensor board</TD></TR>
+    <TR><TD FIXEDSIZE="TRUE" WIDTH="90" HEIGHT="90"><IMG SRC="../brand/emoji/function.svg" SCALE="TRUE"/></TD>
+        <TD ALIGN="LEFT">Function<BR ALIGN="LEFT"/><FONT COLOR="#EC6A7A">● </FONT>stalled<BR ALIGN="LEFT"/></TD></TR>
+  </TABLE>>];
+
+  firmware [style="", label=<<TABLE BORDER="2" CELLBORDER="0" STYLE="ROUNDED" CELLSPACING="0" CELLPADDING="14">
+    <TR><TD ALIGN="RIGHT"><B>c07d</B></TD><TD ALIGN="LEFT">Node firmware</TD></TR>
+    <TR><TD FIXEDSIZE="TRUE" WIDTH="90" HEIGHT="90"><IMG SRC="../brand/emoji/mockup.svg" SCALE="TRUE"/></TD>
+        <TD ALIGN="LEFT">Mockup<BR ALIGN="LEFT"/><FONT COLOR="#5FD295">● </FONT>nominal<BR ALIGN="LEFT"/></TD></TR>
+  </TABLE>>];
+
+  station -> sensor [arrowhead=none];
+  station -> firmware [arrowhead=none];
+  firmware -> station [label="  earliest gate", constraint=false, style=dashed];
+}

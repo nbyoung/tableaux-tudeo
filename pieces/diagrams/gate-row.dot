@@ -1,0 +1,23 @@
+// The gates (t02, scene gate-row): t01's accepted row, its emoji and short names, with one arrow under the row that
+// says what the order means (STYLE.md: a task's risk diminishes with each gate it passes, from left to right).
+// Emoji are Microsoft Fluent Emoji image files in the Flat style (MIT, brand/emoji/LICENSE).
+digraph gate_row {
+  node [shape=plain];
+  edge [arrowsize=0.6, penwidth=1.5];
+  graph [nodesep=0.3, ranksep=0.7];
+  undefined [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/undefined.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="130" HEIGHT="40">Undefined</TD></TR></TABLE>>];
+  defined [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/defined.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="130" HEIGHT="40">Defined</TD></TR></TABLE>>];
+  mockup [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/mockup.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="130" HEIGHT="40">Mockup</TD></TR></TABLE>>];
+  function [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/function.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="130" HEIGHT="40">Function</TD></TR></TABLE>>];
+  design [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/design.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="130" HEIGHT="40">Design</TD></TR></TABLE>>];
+  implementation [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/implementation.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="130" HEIGHT="40">Implementation</TD></TR></TABLE>>];
+  unit [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/unit.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="130" HEIGHT="40">Unit</TD></TR></TABLE>>];
+  integrate [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/integrate.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="130" HEIGHT="40">Integrate</TD></TR></TABLE>>];
+  validate [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/validate.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="130" HEIGHT="40">Validate</TD></TR></TABLE>>];
+  release [style="", label=<<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD FIXEDSIZE="TRUE" WIDTH="120" HEIGHT="120"><IMG SRC="../brand/emoji/release.svg" SCALE="TRUE"/></TD></TR><TR><TD HEIGHT="10"> </TD></TR><TR><TD VALIGN="TOP" WIDTH="130" HEIGHT="40">Release</TD></TR></TABLE>>];
+  { rank=same; undefined -> defined -> mockup -> function -> design -> implementation -> unit -> integrate -> validate -> release; }
+  // The arrow under the row: two points a rank below, under the first and the last gate.
+  from [shape=point, width=0.01, style=""]; to [shape=point, width=0.01, style=""];
+  undefined -> from [style=invis, weight=1000]; release -> to [style=invis, weight=1000];
+  { rank=same; from -> to [label="risk retired", fontsize=28, arrowsize=0.9]; }
+}

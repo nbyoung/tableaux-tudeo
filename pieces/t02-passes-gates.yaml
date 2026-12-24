@@ -1,0 +1,196 @@
+# The second piece of the technical series: one task passes its gates. The draft comes from Tudeo's mockup of its
+# refinement brief (nbyoung/tudeo, docs/mockups/1caa, at b50748f). The listings of git-supplies, history and stalled
+# state what build-demo.sh's repository holds; record and review run on it.
+piece: t02-passes-gates
+title: One task passes its gates
+series: tableaux-technical
+estimate: 3m
+pad: 0.6s
+goals:
+  aim: A practitioner sees how one task passes its gates, one after another, and what Git records at each pass.
+  takeaways:
+    - The gates file names every gate and the risk it retires, and every task passes the same gates
+    - A status file records the last gate a task passed and its state towards the next
+    - Git supplies the date, the recorder and the reviewer; no file stores them
+  show:
+    - the status file of the sensor board, task 9f31
+    - tabloio record and tabloio review operating it
+    - a parent's status rolled up from its children
+  avoid:
+    - the physical gates
+    - subprojects and recursive junctions
+    - language versions
+  read:
+    - tableaux:README.md
+    - tableaux:SYNTAX.md
+    - tabloio:README.md
+sources:
+  - id: tableaux
+    url: https://github.com/nbyoung/tableaux
+    commit: 1cabc00af0e65f0e43e6998e70a1a5b99b003225
+    paths: [README.md, SYNTAX.md]
+  - id: tabloio
+    url: https://github.com/nbyoung/tabloio
+    commit: f17540ed7ba97c0787f3ace24f7f14478e13a3cd
+    paths: [README.md]
+
+# The sample identity every running scene shares; the series' builder runs in hidden setup, as in t01.
+x-env: &env
+  GIT_AUTHOR_NAME: Ada Lovelace
+  GIT_AUTHOR_EMAIL: ada@example.org
+  GIT_COMMITTER_NAME: Ada Lovelace
+  GIT_COMMITTER_EMAIL: ada@example.org
+
+scenes:
+  - id: title
+    form: text
+    fidelity: rendered
+    visual: { heading: One task passes its gates, subheading: "Tableaux, part 2" }
+    narration: |
+      Last time, the plan moved into Git. Now one task, the sensor board, passes its gates, one after another.
+      Each pass leaves a trace in Git, and we follow it.
+
+  - id: gate-row
+    form: vector
+    fidelity: rendered
+    cites: [tableaux:README.md, tableaux:SYNTAX.md]
+    visual:
+      describe: >
+        The software gate set as one row, left to right, in the order of the gates file. Each gate shows its emoji
+        above its name: Undefined, Defined, Mockup, Function, Design, Implementation, Unit, Integrate, Validate
+        and Release. A thin arrow runs under the row from left to right and is labelled "risk retired".
+      source: diagrams/gate-row.dot
+    narration: |
+      The gates file names every gate, and every task passes the same ones, in the same order, from left to right.
+      Most projects copy the software gate set that the Tableaux syntax publishes.
+
+  - id: risk
+    form: text
+    fidelity: rendered
+    cites: [tableaux:README.md, tableaux:SYNTAX.md]
+    visual:
+      heading: Each gate retires one risk
+      points:
+        - "Mockup: the task delivers the wrong outcome"
+        - "Functional prototype: the technology cannot do the job"
+        - "Release: nobody can reproduce the result"
+    narration: |
+      Each gate names the dominant risk it retires. After the mockup, the wrong outcome is unlikely. After the
+      functional prototype, the technology is known to work. A reviewer accepts a gate's work against its conditions.
+
+  - id: status-file
+    form: terminal-static
+    fidelity: rendered
+    cites: [tableaux:SYNTAX.md, tableaux:README.md]
+    visual:
+      lines:
+        - "$ cat .tableaux/status/9f31.yaml"
+        - "gate: mockup"
+        - "state: nominal"
+    narration: |
+      A status file records the last gate the task has passed, and its state towards the next. Here the sensor board
+      has passed the mockup and proceeds as expected. The file holds no date and no name.
+
+  - id: record
+    form: terminal-interactive
+    fidelity: rendered
+    cites: [tabloio:README.md]
+    visual:
+      session:
+        setup:
+          - sh $TUDEO_PIECE_DIR/build-demo.sh demo
+          - cd demo
+          - tabloio record 9f31 --gate mockup --state nominal --no-reason --no-note --yes -m 'Stage the scene' >/dev/null
+        env: *env
+      steps:
+        - type: tabloio record 9f31 --gate function --state nominal --yes
+        - wait: 2s
+        - type: cat .tableaux/status/9f31.yaml
+        - wait: 2s
+    narration: |
+      The contributor records the next pass with tabloio record. The command writes the status file and makes the
+      commit, under the contributor's own identity. The sensor board now stands at the functional prototype.
+
+  - id: git-supplies
+    form: terminal-static
+    fidelity: rendered
+    cites: [tableaux:README.md]
+    visual:
+      lines:
+        - "$ git log -1 --format='%as %ae' -- .tableaux/status/9f31.yaml"
+        - "2026-09-25 ada@example.org"
+    narration: |
+      Git supplies the date and the recorder. The newest commit that changed the file decides both. No file stores
+      them, so they never disagree with the history.
+
+  - id: history
+    form: terminal-static
+    fidelity: rendered
+    cites: [tableaux:README.md]
+    visual:
+      lines:
+        - "$ git log --format='%as %ae' -- .tableaux/status/9f31.yaml"
+        - "2026-09-25 ada@example.org"
+        - "2026-09-22 ada@example.org"
+    narration: |
+      The log of the file is the task's status history. Every pass shows its date and its author. Nothing stores a
+      second copy, so there is nothing to keep in step, and a tool replays the history to see any past status.
+
+  - id: review
+    form: terminal-interactive
+    fidelity: rendered
+    cites: [tableaux:README.md, tabloio:README.md]
+    visual:
+      session:
+        setup: [sh $TUDEO_PIECE_DIR/build-demo.sh demo, cd demo]
+        env: *env
+      steps:
+        - wait: 0.6s
+        - type: git show -s 5b66ce5
+        - wait: 3s
+    narration: |
+      Some gates have a reviewer. The contributor hands the work over, and the reviewer accepts it with tabloio
+      review. That adds a commit with a trailer, and the gate passes only then.
+
+  - id: stalled
+    form: terminal-static
+    fidelity: rendered
+    cites: [tableaux:SYNTAX.md]
+    visual:
+      lines:
+        - "$ cat .tableaux/status/9f31.yaml"
+        - "gate: function"
+        - "state: stalled"
+        - "reason: blocked"
+        - "note: Barometer ICs on 14-week backorder"
+    narration: |
+      Later, work towards the next gate stalls. The state says so, a reason says why, and a note adds the detail.
+      Every view reads all three from this one small file.
+
+  - id: roll-up
+    form: vector
+    fidelity: rendered
+    cites: [tableaux:README.md]
+    visual:
+      describe: >
+        A small tree. At the top, the sensor node 4e2b, drawn with a dashed outline and labelled "derived, never
+        stored", shows the gate Mockup and the state nominal. Two children hang below it. The sensor board 9f31 shows
+        Function and stalled. The node firmware c07d shows Mockup and nominal. An arrow from c07d up to 4e2b is
+        labelled "earliest gate".
+      source: diagrams/roll-up.dot
+    narration: |
+      A parent has no status file. Its status derives from its children: the earliest gate among them, with the
+      state of the most severe child there. The sensor node waits at the mockup, because of its firmware.
+
+  - id: close
+    form: text
+    fidelity: rendered
+    visual:
+      heading: One record, kept by Git
+      points:
+        - The gates file names the gates
+        - The status file records the last gate passed
+        - Git keeps the date, the recorder and the review
+    narration: |
+      The gates file names the gates. The status file records the last gate passed. Git keeps the date, the recorder
+      and the review. Next, who may do what.
