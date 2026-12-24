@@ -1,0 +1,12 @@
+title: Technical piece 1, "A plan that lives in Git"
+description: >
+  A video of about three minutes that opens the technical series for
+  practitioners who plan technical work in Git and have not met Tableaux. It
+  shows that the plan is a few small files in the repository, that every task
+  passes the same gates, that authority follows the task tree, and that each
+  view reads the files and the history. Out of scope: how a task passes a gate,
+  which the next piece shows, and how to install the tools.
+assignee: nbyoung@nbyoung.com
+references:
+  - { url: pieces/t01-plan-in-git.yaml, text: The piece }
+parent: { id: "b3e7", order: 2 }
