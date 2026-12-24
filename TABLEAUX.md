@@ -4,12 +4,14 @@
 
 Legend: `tabloio gates`.
 
-| Id | Task | ❔…🔧 ×0 | 📐 | 🧱 | 📏 | 🔗…🚀 ×0 |
-|---|---|:-:|:-:|:-:|:-:|:-:|
-| [`b3e7`](.tableaux/tasks/b3e7.yaml) | **Tableaux series** |  | 🟢 | 🧑 | — |  |
-| [`64b9`](.tableaux/tasks/64b9.yaml) | &nbsp;&nbsp;Commercial piece, "Boss your agents in Git" |  | 🟢 | 🧑 | — |  |
+| Id | Task | ❔ | 📝 | 📌 | 🔧 | 📐 | 🧱 | 📏 | 🔗…🚀 ×0 |
+|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| [`b3e7`](.tableaux/tasks/b3e7.yaml) | **Tableaux series** |  |  |  |  | 🟢 | 🧑 | — |  |
+| [`64b9`](.tableaux/tasks/64b9.yaml) | &nbsp;&nbsp;Commercial piece, "Boss your agents in Git" |  |  |  |  | 🟢 | 🧑 | — |  |
+| [`9d2e`](.tableaux/tasks/9d2e.yaml) | &nbsp;&nbsp;Technical piece 1, "A plan that lives in Git" | ⚪ | 🤖👀 | 🤖👀 | 🤖 | 🤖👀 | 🧑 | — |  |
+| [`2a04`](.tableaux/tasks/2a04.yaml) | &nbsp;&nbsp;Technical piece 2, "One task passes its gates" | ⚪ | 🤖👀 | 🤖👀 | 🤖 | 🤖👀 | 🧑 | — |  |
 
-❔ undefined · 🔧 function · 📐 design · 🧱 implementation · 📏 unit · 🔗 integrate · 🚀 release · 🟢 nominal · 🧑 a person contributes · — the gate does not apply.
+❔ undefined · 📝 defined · 📌 mockup · 🔧 function · 📐 design · 🧱 implementation · 📏 unit · 🔗 integrate · 🚀 release · ⚪ undefined · 🟢 nominal · 🧑 a person contributes · 🤖 an agent contributes · 👀 a reviewer accepts · — the gate does not apply.
 
 ## Notes
 
@@ -17,5 +19,6 @@ Legend: `tabloio gates`.
 |---|---|---|---|
 | `b3e7` | 2026-12-23 | Design accepted; the owner records the narration for implementation | rolled up from `64b9` Commercial piece, "Boss your agents in Git" |
 | `64b9` | 2026-12-23 | Design accepted; the owner records the narration for implementation |  |
+| `9d2e` `2a04` | 2026-12-24 |  |  |
 
 Command: `tabloio tableau --ref main --window 1 --level glance`
