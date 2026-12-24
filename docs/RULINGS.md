@@ -36,3 +36,4 @@ The owner ruled on the commercial series' outline ([`COMMERCIAL.md`](COMMERCIAL.
 | C7 | The closing card | It reads "Boss your agents now!", while the narration keeps the copy's last line, "Boss your agents, not the other way around!" |
 | C8 | The commercial series' look | Dark on light, the inverse of the technical series' theme |
 | C9 | The piece's voice | The synthetic voice serves until the implementation gate, where the owner records the narration |
+| C10 | When the install trial runs | After the owner refines `t01` and `t02` (ruled 2026-12-24). The trial stays a condition of the piece's `validate` gate, so that gate waits too |

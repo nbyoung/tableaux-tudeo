@@ -89,8 +89,8 @@ stands passes this trial before the commercial series' release, and it is a cond
 - **Record.** The tools' versions, the agent's model, the permissions granted, the time taken and each obstacle.
 - **On failure.** The prompt or the Tableaux documents change, and the trial runs again.
 
-The trial runs once the prompt's wording is final, and again if the wording or a tool's release changes before the
-piece is published.
+The trial waits until the owner has refined `t01` and `t02` ([`RULINGS.md`](RULINGS.md), C10). It then runs once the
+prompt's wording is final, and again if the wording or a tool's release changes before the piece is published.
 
 ## Towards five minutes
 
