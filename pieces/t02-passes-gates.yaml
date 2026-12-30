@@ -47,7 +47,7 @@ scenes:
     fidelity: rendered
     visual: { heading: One task passes its gates, subheading: "Tableaux, part 2" }
     narration: |
-      Last time, the weather station project plan moved into Git. Now one task, the sensor board firmware, passes its gates.
+      Last time, the weather station project plan moved into Git. Now one task, the sensor board, passes its gates.
       Each gate passed leaves a trace in Git. We follow that path.
 
   - id: gate-row
@@ -183,7 +183,7 @@ scenes:
       source: diagrams/roll-up.dot
     narration: |
       A parent task has no status file of its own. Its status derives from its child tasks.
-      The earliest child gate with the most severe state determines the parent's gate and state.
+      The earliest gate among the children sets the parent's gate. The most severe state at that gate sets its state.
       Here, the sensor node parent waits at mockup because of its firmware.
       Its sensor board has already reached functional prototype.
 
