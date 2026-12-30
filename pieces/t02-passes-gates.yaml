@@ -47,8 +47,8 @@ scenes:
     fidelity: rendered
     visual: { heading: One task passes its gates, subheading: "Tableaux, part 2" }
     narration: |
-      Last time, the plan moved into Git. Now one task, the sensor board, passes its gates, one after another.
-      Each pass leaves a trace in Git, and we follow it.
+      Last time, the weather station project plan moved into Git. Now one task, the sensor board firmware, passes its gates.
+      Each gate passed leaves a trace in Git. We follow that path.
 
   - id: gate-row
     form: vector
@@ -61,8 +61,9 @@ scenes:
         and Release. A thin arrow runs under the row from left to right and is labelled "risk retired".
       source: diagrams/gate-row.dot
     narration: |
-      The gates file names every gate, and every task passes the same ones, in the same order, from left to right.
-      Most projects copy the software gate set that the Tableaux syntax publishes.
+      The gates file defines the project's gates. Every task passes through the same gate sequence from left to right.
+      Most projects apply the standard gates published with the Tableaux language syntax. By editing the gates.yaml file,
+      project owners can omit, extend or replace the standard gates with their own custom gates.
 
   - id: risk
     form: text
@@ -75,8 +76,10 @@ scenes:
         - "Functional prototype: the technology cannot do the job"
         - "Release: nobody can reproduce the result"
     narration: |
-      Each gate names the dominant risk it retires. After the mockup, the wrong outcome is unlikely. After the
-      functional prototype, the technology is known to work. A reviewer accepts a gate's work against its conditions.
+      Each gate names the dominant risk it retires. For example, after the mockup, the project is unlikely to produce the
+      wrong user outcome. After the functional prototype, the underlying technology has been proven to work.
+      See the gates.yaml file for each gate's conditions.
+      At each review, a reviewer compares the task's outcomes against those conditions.
 
   - id: status-file
     form: terminal-static
@@ -88,8 +91,8 @@ scenes:
         - "gate: mockup"
         - "state: nominal"
     narration: |
-      A status file records the last gate the task has passed, and its state towards the next. Here the sensor board
-      has passed the mockup and proceeds as expected. The file holds no date and no name.
+      A status file records the most recent gate the task has passed and its state towards the next one. Here the sensor board
+      has passed the mockup gate and proceeds as expected. That is, its state is nominal. The file holds no date and no name.
 
   - id: record
     form: terminal-interactive
@@ -109,7 +112,7 @@ scenes:
         - wait: 2s
     narration: |
       The contributor records the next pass with tabloio record. The command writes the status file and makes the
-      commit, under the contributor's own identity. The sensor board now stands at the functional prototype.
+      commit under the contributor's identity. The sensor board task now stands at functional prototype.
 
   - id: git-supplies
     form: terminal-static
@@ -120,8 +123,8 @@ scenes:
         - "$ git log -1 --format='%as %ae' -- .tableaux/status/9f31.yaml"
         - "2026-09-25 ada@example.org"
     narration: |
-      Git supplies the date and the recorder. The newest commit that changed the file decides both. No file stores
-      them, so they never disagree with the history.
+      The Git commit record supplies the date and the recorder. The latest commit to change the file determines both.
+      Since no file stores them separately, facts never disagree with the work's implicit history.
 
   - id: history
     form: terminal-static
@@ -133,8 +136,8 @@ scenes:
         - "2026-09-25 ada@example.org"
         - "2026-09-22 ada@example.org"
     narration: |
-      The log of the file is the task's status history. Every pass shows its date and its author. Nothing stores a
-      second copy, so there is nothing to keep in step, and a tool replays the history to see any past status.
+      The status file's log defines the task's status history. Every pass shows its date and its author. Nothing stores a
+      second copy, so there is nothing to keep in step. A tool replays this history to see any past status.
 
   - id: review
     form: terminal-interactive
@@ -149,8 +152,8 @@ scenes:
         - type: git show -s 5b66ce5
         - wait: 3s
     narration: |
-      Some gates have a reviewer. The contributor hands the work over, and the reviewer accepts it with tabloio
-      review. That adds a commit with a trailer, and the gate passes only then.
+      Some task gates have a reviewer. The contributor hands the work over to the reviewer who accepts it with tabloio
+      review. That adds a commit with a trailer. The gate only passes then.
 
   - id: stalled
     form: terminal-static
@@ -159,13 +162,13 @@ scenes:
     visual:
       lines:
         - "$ cat .tableaux/status/9f31.yaml"
-        - "gate: function"
+        - "gate: function
         - "state: stalled"
         - "reason: blocked"
         - "note: Barometer ICs on 14-week backorder"
     narration: |
-      Later, work towards the next gate stalls. The state says so, a reason says why, and a note adds the detail.
-      Every view reads all three from this one small file.
+      After some time, work towards the next gate might slow to a stop. The state marks it stalled with a reason showing why.
+      A note adds the detail. Every viewer reads these facts from the task status files.
 
   - id: roll-up
     form: vector
@@ -179,18 +182,15 @@ scenes:
         labelled "earliest gate".
       source: diagrams/roll-up.dot
     narration: |
-      A parent has no status file. Its status derives from its children: the earliest gate among them, with the
-      state of the most severe child there. The sensor node waits at the mockup, because of its firmware.
+      A parent task has no status file of its own. Its status derives from its child tasks.
+      The earliest child gate with the most severe state determines the parent's gate and state.
+      Here, the sensor node parent waits at mockup because of its firmware.
+      Its sensor board has already reached functional prototype.
 
   - id: close
     form: text
     fidelity: rendered
-    visual:
-      heading: One record, kept by Git
-      points:
-        - The gates file names the gates
-        - The status file records the last gate passed
-        - Git keeps the date, the recorder and the review
+    visual: { heading: A task passed its gates, subheading: github.com/nbyoung/tableaux }
     narration: |
       The gates file names the gates. The status file records the last gate passed. Git keeps the date, the recorder
-      and the review. Next, who may do what.
+      and the review. Next, who does what.
