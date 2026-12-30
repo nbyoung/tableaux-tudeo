@@ -118,9 +118,9 @@ scenes:
       url: /tableau?level=glance&open=a1c0,4e2b
     cites: [tableaux:README.md, tableaux:VIEWS.md, tableaud:README.md]
     narration: |
-      A simple tabular format plans and tracks your project tasks across standard gates.
-      Your tasks run down the side. The gates run across, the same for every task, from defined to release.
-      One look shows where each task stands, who does the work, and who reviews at each gate: you, or an agent.
+      A simple tabular format plans and tracks your project tasks across standard or custom gates.
+      Your tasks run down the side. The gates run across the top, the same for every task, from defined to release.
+      One look shows where each task stands, who does the work, and who reviews at each gate: you, a colleague, or an agent.
 
   - id: next
     form: terminal-interactive
@@ -169,8 +169,9 @@ scenes:
         - "      - The evaluated artefacts are the release candidate, identified by version"
     cites: [tableaux:README.md, tableaux:SYNTAX.md]
     narration: |
-      Collaborate directly with agents through tools and workflows you're already using:
-      Git, your terminal, your agent's own session. Hand the agent your existing repository or a new project brief.
+      Collaborate equally with colleagues and agents through tools and workflows you're already using:
+      Git, your terminal, your agent's own session.
+      To get started, hand an agent your existing repository or a new project brief.
       The agent names the tasks, applies the gates, and lists the conditions the work must meet.
 
   - id: oversight
@@ -243,4 +244,4 @@ scenes:
       describe: "The closing card: the Tableaux mark, Boss your agents now! and github.com/nbyoung/tableaux"
       source: diagrams/commercial-close.svg
     narration: |
-      Boss your agents, not the other way around!
+      With Tableaux, boss your agents, not the other way around!
