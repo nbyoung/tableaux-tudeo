@@ -1,3 +1,2 @@
-gate: design
+gate: implementation
 state: nominal
-note: Design accepted; the owner records the narration for implementation
