@@ -83,7 +83,7 @@ scenes:
       Every task passes the same sequence of gates, either drawn from the standard set or defined by the project owner.
       The standard set comprises
       defined, mockup, functional prototype, design, implementation, unit test, integration, validation and release.
-      A gate retires each dominant risk in sequence, starting from an unfounded specification and progressing
+      A gate retires a corresponding dominant risk in sequence, starting from an unfounded specification and progressing
       up to an irreproducible release.
 
   - id: authority
@@ -110,7 +110,7 @@ scenes:
       The tabloio command reports what to do next, [[queue]] calculating the assignee's work queue
       from the task files and Git history. Run the command to see the list, starting with the reviews you owe
       followed by work ready for you at gate junctions. Also see any stale tasks requiring your reaffirmation
-      and any blocked tasks waiting for others.
+      and any blocked tasks waiting for other contributors' input.
 
   - id: agents
     form: text
@@ -119,7 +119,7 @@ scenes:
       heading: People and agents
       points: [Each commits under its own identity, "A Model: trailer names the model", Humans review wherever the plan flags them]
     narration: |
-      Agents collaborate under their own identities, each committing records under their model's email address.
+      Agents collaborate under their own email identities. Each commit records the model that made the change.
       Humans review the agents' work wherever the task owners authorise.
 
   # The three front ends make three scenes: tabloio and tablotui at work in a terminal, then tableaud in a browser.
@@ -150,7 +150,8 @@ scenes:
         - wait: 2.5s
         - keys: [esc, q]
     narration: |
-      Tablotui displays the same in a terminal.
+      Tablotui displays the same in a terminal,
+      letting you browse the plan and update your progress with keyboard-driven navigation. 
 
   - id: front-ends-task
     form: screen-capture
@@ -168,4 +169,4 @@ scenes:
     pad: 2s
     visual: { heading: The plan lives in Git, subheading: github.com/nbyoung/tableaux }
     narration: |
-      The plan lives in Git, and with Git's history is its record. In the next video, see one task pass its gates.
+      The plan lives in Git with Git's history is its record. In the next video, see one task pass its gates.
