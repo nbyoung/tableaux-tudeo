@@ -169,4 +169,4 @@ scenes:
     pad: 2s
     visual: { heading: The plan lives in Git, subheading: github.com/nbyoung/tableaux }
     narration: |
-      The plan lives in Git with Git's history is its record. In the next video, see one task pass its gates.
+      The plan lives in Git with Git's history as its record. In the next video, see one task pass its gates.
