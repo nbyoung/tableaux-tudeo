@@ -78,7 +78,8 @@ scenes:
     narration: |
       Each gate names the dominant risk it retires. For example, after the mockup, the project is unlikely to produce the
       wrong user outcome. After the functional prototype, the underlying technology has been proven to do the job.
-      After release, the product repeatably rebuilds from inventory. See the gates.yaml file for the project's gate criteria.
+      After release, anyone authorised can rebuild the product from its documented sources.
+      See the gates.yaml file for the project's gate criteria.
       At each review, a reviewer compares the task's outcomes against those criteria.
 
   - id: status-file
