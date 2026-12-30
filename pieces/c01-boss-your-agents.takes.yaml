@@ -18,16 +18,16 @@ scenes:
     text: Tableaux puts you back in control. It keeps one plan in your Git repository, beside the work. You and your agents read both.
     final: true
   table:
-    take: table.2.wav
-    text: 'A simple tabular format plans and tracks your project tasks across standard gates. Your tasks run down the side. The gates run across, the same for every task, from defined to release. One look shows where each task stands, who does the work, and who reviews at each gate: you, or an agent.'
+    take: table.4.wav
+    text: 'A simple tabular format plans and tracks your project tasks across standard or custom gates. Your tasks run down the side. The gates run across the top, the same for every task, from defined to release. One look shows where each task stands, who does the work, and who reviews at each gate: you, a colleague, or an agent.'
     final: true
   next:
     take: next.2.wav
     text: 'So when six things want you at once, you ask one question: what do I do next? The answer comes from the plan and from Git''s history. First, the reviews you owe. Then, the work that is ready. Then, the work that waits, and why.'
     final: true
   brief:
-    take: brief.2.wav
-    text: 'Collaborate directly with agents through tools and workflows you''re already using: Git, your terminal, your agent''s own session. Hand the agent your existing repository or a new project brief. The agent names the tasks, applies the gates, and lists the conditions the work must meet.'
+    take: brief.4.wav
+    text: 'Collaborate equally with colleagues and agents through tools and workflows you''re already using: Git, your terminal, your agent''s own session. To get started, hand an agent your existing repository or a new project brief. The agent names the tasks, applies the gates, and lists the conditions the work must meet.'
     final: true
   oversight:
     take: oversight.2.wav
@@ -46,6 +46,6 @@ scenes:
     text: The accompanying videos show the steps, starting with a plan that lives in Git.
     final: true
   close:
-    take: close.2.wav
-    text: Boss your agents, not the other way around!
+    take: close.4.wav
+    text: With Tableaux, boss your agents, not the other way around!
     final: true
