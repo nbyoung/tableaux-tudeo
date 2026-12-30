@@ -162,7 +162,7 @@ scenes:
     visual:
       lines:
         - "$ cat .tableaux/status/9f31.yaml"
-        - "gate: function
+        - "gate: function"
         - "state: stalled"
         - "reason: blocked"
         - "note: Barometer ICs on 14-week backorder"
