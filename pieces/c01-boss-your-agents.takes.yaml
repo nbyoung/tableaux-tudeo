@@ -1,14 +1,6 @@
 # Written by `tudeo voice`; commit it with the piece. The takes stay outside Git, in the takes directory.
 piece: c01-boss-your-agents
 scenes:
-  overwhelmed:
-    take: overwhelmed.2.wav
-    text: Are agents taking over your life? Perhaps you asked for it, to restart old side-projects. Perhaps, to make some new AI-driven money. Perhaps, to keep your job. Any way, the work didn't lighten. It multiplied.
-    final: true
-  lost:
-    take: lost.2.wav
-    text: Are you getting lost in all of the prompts, projects and productivity AI now mandates? Six sessions open. A dozen branches you did not name. Changes you approved faster than you could read them.
-    final: true
   who-is-boss:
     take: who-is-boss.2.wav
     text: Who's the boss of your software development now?

@@ -22,27 +22,29 @@ copy, the trial the call to act owes, the scenes of a longer cut, and the eviden
 
 ## The arc
 
-Each scene moves the viewer one step, and a scene that only explains has no place. Two crowded terminal frames open
-the piece, one question stands alone on a quiet card, and the table that follows is the first calm picture: the same
-project, in order.
+Each scene moves the viewer one step, and a scene that only explains has no place. One red agent and a desktop that
+fills up in five quick cuts open the piece, one question stands alone on a quiet card, and the table that follows is
+the first calm picture: the same project, in order.
 
 | # | Scene | The viewer moves from | to |
 |---|---|---|---|
-| 1 | `overwhelmed` | Private strain | Being recognised |
-| 2 | `lost` | Being recognised | Admitting the thread is lost |
-| 3 | `who-is-boss` | Lostness | The uncomfortable question |
-| 4 | `turn` | The question | Relief: an answer exists |
-| 5 | `table` | Relief | Orientation: everything in one view |
-| 6 | `next` | Orientation | Focus: one thing to do now |
-| 7 | `brief` | Focus | Command: the developer directs the agent |
-| 8 | `oversight` | Command | Confidence: nothing that matters passes unseen |
-| 9 | `accepted` | Confidence | Ownership: the decision is on record as the developer's |
-| 10 | `try` | Ownership | Resolve: a small, safe act today |
-| 11 | `companion` | Resolve | Reassurance: the steps are there to follow |
-| 12 | `close` | Reassurance | Rallied |
+| 1 | `taking-over` | Private strain | Being recognised |
+| 2 | `getting-lost` | Being recognised | Admitting the thread is lost |
+| 3–5 | `sessions`, `branches`, `changes` | Admitting it | Seeing the pile grow, at the pace it grows |
+| 6 | `multiplied` | The pile | Naming it: the work multiplied |
+| 7 | `who-is-boss` | Lostness | The uncomfortable question |
+| 8 | `turn` | The question | Relief: an answer exists |
+| 9 | `table` | Relief | Orientation: everything in one view |
+| 10 | `next` | Orientation | Focus: one thing to do now |
+| 11 | `brief` | Focus | Command: the developer directs the agent |
+| 12 | `oversight` | Command | Confidence: nothing that matters passes unseen |
+| 13 | `accepted` | Confidence | Ownership: the decision is on record as the developer's |
+| 14 | `try` | Ownership | Resolve: a small, safe act today |
+| 15 | `companion` | Resolve | Reassurance: the steps are there to follow |
+| 16 | `close` | Reassurance | Rallied |
 
 The product appears within a minute, and the viewer has seen the table, the queue and the plan's files by two minutes.
-`overwhelmed` and `lost` state the viewer's experience, which no source supports; the piece lists that under `open`.
+The six opening scenes state the viewer's experience, which no source supports; the piece lists that under `open`.
 
 ## The owner's copy in the narration
 
@@ -115,7 +117,7 @@ way with agents. [`pieces/build-commercial-demo.sh`](../pieces/build-commercial-
 the technical series' [`pieces/build-demo.sh`](../pieces/build-demo.sh), with fixed dates, sample identities at
 `example.org` and the `tabloio` on the `PATH`. It builds two states of one history:
 
-- `before`, for `overwhelmed`, `lost` and `same-project`: four weeks of work on a trunk and thirteen branches that
+- `before`, for the branch names the opening's drawings carry and for `same-project`: four weeks of work on a trunk and thirteen branches that
   agents made, some merged and some left, under subjects that say little. One identity commits everything, as an
   agent does when it works in a developer's session;
 - `after`, the default, for every other scene: the same history, then the day the project adopts Tableaux and three

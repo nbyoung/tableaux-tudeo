@@ -15,7 +15,7 @@ goals:
     - I choose, gate by gate, where an agent's work passes and where I look, and the history shows that the decision was mine
     - My agent can set Tableaux up today on a project I have already started, and nothing I have changes
   show:
-    - "The disorder of a project run by agents without a plan, as its own Git output shows it"
+    - "The disorder of a developer's desktop among agents without a plan: notifications, sessions, branches and diffs, drawn"
     - "The same project's tableau in a browser as tableaud serves it: tasks down, gates from left to right, the marks for an agent's work, a person's work and a review"
     - "The work queue as tabloio draws it"
     - "The plan an agent writes: the tasks it names, and a gate with the conditions the work must meet"
@@ -35,7 +35,7 @@ goals:
     - tabloio:README.md
     - tableaud:README.md
 open:
-  - "The opening states the viewer's experience of working with agents. No source supports it, so the narration speaks to the viewer and gives no figure"
+  - "The opening states the viewer's experience of working with agents. No source supports it, so the narration speaks to the viewer and gives no figure. Its desktop is a drawing and every word on it is invented, but for the branch names, which are those of the builder's before state"
   - "The demonstration repository is invented: the technical series' weather station as a project already under way with agents, before and after it adopts Tableaux. build-commercial-demo.sh, beside the pieces, builds both states with sample identities at example.org"
   - "The prompt in the call to act is shown as the viewer's words to their own agent; the session around it is invented, and the table beneath it is the first rows of tabloio tableau --text --width 96 on the builder's repository"
   - "No command starts a project yet (tableaux README.md, Owners). An agent adopts Tableaux by reading README.md and SYNTAX.md and writing the files, and it needs tablo and tabloio installed to validate and to show the tableau"
@@ -49,61 +49,94 @@ sources:
   - { id: tableaud, commit: 129cfa9f79574ae39186a0617bae378a77f4ead1, paths: [README.md] }
 
 # The sessions every running scene shares: a throwaway directory, an empty environment, the series' builder
-# (build-commercial-demo.sh, beside the pieces) in hidden setup, and the sample identity. The first two scenes run in
-# the repository before it adopts Tableaux, and the rest in the same repository after.
+# (build-commercial-demo.sh, beside the pieces) in hidden setup, and the sample identity. Every running scene shows the
+# repository after it adopts Tableaux; the opening's drawings take their branch names from the builder's before state.
 x-env: &env
   GIT_AUTHOR_NAME: Ada Lovelace
   GIT_AUTHOR_EMAIL: ada@example.org
   GIT_COMMITTER_NAME: Ada Lovelace
   GIT_COMMITTER_EMAIL: ada@example.org
   GIT_PAGER: cat
-x-before: &before
-  setup: [sh $TUDEO_PIECE_DIR/build-commercial-demo.sh demo before, cd demo]
-  env: *env
 x-after: &after
   setup: [sh $TUDEO_PIECE_DIR/build-commercial-demo.sh demo, cd demo]
   env: *env
 
 scenes:
-  - id: overwhelmed
-    form: terminal-interactive
+  # The opening: six beats, one per sentence, on drawings that diagrams/draw-opening.py writes.
+  - id: taking-over
+    form: vector
     fidelity: rendered
+    pad: 0.15s
     visual:
-      session: *before
-      steps:
-        - wait: 0.6s
-        - type: git branch -v
-        - wait: 3s
+      describe: "One ominous red agent icon, larger than the page"
+      source: diagrams/opening/beat-1.svg
     narration: |
-      Are agents taking over your life? Perhaps you asked for it,
-      to restart old side-projects. Perhaps, to make some new AI-driven money. Perhaps, to keep your job.
-      Any way, the work didn't lighten. It multiplied.
+      Are agents taking over your life?
 
-  - id: lost
-    form: terminal-interactive
+  - id: getting-lost
+    form: vector
     fidelity: rendered
+    pad: 0.15s
     visual:
-      session: *before
-      steps:
-        - wait: 0.6s
-        - type: git log --oneline --all -24
-        - wait: 3s
+      describe: "A desktop late on a Sunday, over the faded agent: prompts, projects, a productivity list, agent notifications and a dock of agents"
+      source: diagrams/opening/beat-2.svg
     narration: |
-      Are you getting lost in all of the prompts, projects and productivity AI now mandates?
-      Six sessions open. A dozen branches you did not name. Changes you approved faster than you could read them.
+      Are you getting lost in all of the prompts, projects and productivity that AI now mandates?
+
+  - id: sessions
+    form: vector
+    fidelity: rendered
+    pad: 0.15s
+    visual:
+      describe: "Eight agent sessions cover the desktop"
+      source: diagrams/opening/beat-3.svg
+    narration: |
+      Eight sessions open.
+
+  - id: branches
+    form: vector
+    fidelity: rendered
+    pad: 0.15s
+    visual:
+      describe: "A dozen branch labels land on top, with the names of the demonstration repository's branches"
+      source: diagrams/opening/beat-4.svg
+    narration: |
+      A dozen branches you didn't name.
+
+  - id: changes
+    form: vector
+    fidelity: rendered
+    pad: 0.15s
+    visual:
+      describe: "Diffs flood in over an Approve button"
+      source: diagrams/opening/beat-5.svg
+    narration: |
+      Changes happening faster than you can read them.
+
+  - id: multiplied
+    form: vector
+    fidelity: rendered
+    pad: 0.8s
+    visual:
+      describe: "The clutter fades behind a backlog chart: the plan falls to zero while the work turns up and climbs to the top"
+      source: diagrams/opening/beat-6.svg
+    narration: |
+      All these agents didn't divide the work, they multiplied it!
 
   - id: who-is-boss
     form: text
     fidelity: rendered
     pad: 2s
-    visual: { heading: "Who's the boss of your software development now?" }
+    visual: { heading: "Who's the boss now?" }
     narration: |
       Who's the boss of your software development now?
 
   - id: turn
-    form: text
+    form: vector
     fidelity: rendered
-    visual: { heading: Boss your agents in Git, subheading: Tableaux }
+    visual:
+      describe: "The title card with the Tableaux mark: Boss your agents in Git, Tableaux"
+      source: diagrams/commercial-turn.svg
     cites: [tableaux:README.md]
     narration: |
       Tableaux puts you back in control.
