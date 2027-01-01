@@ -169,9 +169,9 @@ for n in range(1, 7):
         f'<?xml version="1.0" encoding="UTF-8"?>\n<!-- Beat {n} of the opening of c01-boss-your-agents; ../draw-opening.py writes it. -->\n'
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + ''.join(body) + '</svg>\n')
 
-# The question card: the subdued agent alone, and the question centred on the page.
+# The question card: the subdued agent alone, and the question centred across its forehead, above the brows.
 open(os.path.join(out, 'who-is-boss.svg'), 'w').write(
     f'<?xml version="1.0" encoding="UTF-8"?>\n<!-- The question card of c01-boss-your-agents; ../draw-opening.py writes it. -->\n'
     f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + r(0, 0, W, H, PAPER)
     + '<g opacity="0.28">' + ''.join(ominous()[1:]) + '</g>'
-    + t(W/2, H/2+40, "Who's the boss now?", 124, INK, bold=True, anchor='middle') + '</svg>\n')
+    + t(W/2, 350, "Who's the boss now?", 124, INK, bold=True, anchor='middle') + '</svg>\n')

@@ -128,7 +128,7 @@ scenes:
     fidelity: rendered
     pad: 2s
     visual:
-      describe: "The question, Who's the boss now?, centred over the subdued red agent"
+      describe: "The question, Who's the boss now?, centred across the forehead of the subdued red agent"
       source: diagrams/opening/who-is-boss.svg
     narration: |
       Who's the boss of your software development now?
