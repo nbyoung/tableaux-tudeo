@@ -124,10 +124,12 @@ scenes:
       All these agents didn't divide the work, they multiplied it!
 
   - id: who-is-boss
-    form: text
+    form: vector
     fidelity: rendered
     pad: 2s
-    visual: { heading: "Who's the boss now?" }
+    visual:
+      describe: "The question, Who's the boss now?, centred over the subdued red agent"
+      source: diagrams/opening/who-is-boss.svg
     narration: |
       Who's the boss of your software development now?
 

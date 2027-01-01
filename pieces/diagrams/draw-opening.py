@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Draws the opening of c01-boss-your-agents: one red agent, then a desktop that fills up beat by beat, then a backlog
-chart. Run it as `python3 pieces/diagrams/draw-opening.py pieces/diagrams/opening`; it writes beat-1.svg to beat-6.svg.
+chart. Run it as `python3 pieces/diagrams/draw-opening.py pieces/diagrams/opening`; it writes beat-1.svg to beat-6.svg
+and who-is-boss.svg, the question card over the same agent, subdued.
 The branch names are those of build-commercial-demo.sh's `before` state. Every other word on the desktop is invented."""
 import random, sys, os
 out = sys.argv[1]
@@ -167,3 +168,10 @@ for n in range(1, 7):
     open(os.path.join(out, f'beat-{n}.svg'), 'w').write(
         f'<?xml version="1.0" encoding="UTF-8"?>\n<!-- Beat {n} of the opening of c01-boss-your-agents; ../draw-opening.py writes it. -->\n'
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + ''.join(body) + '</svg>\n')
+
+# The question card: the subdued agent alone, and the question centred on the page.
+open(os.path.join(out, 'who-is-boss.svg'), 'w').write(
+    f'<?xml version="1.0" encoding="UTF-8"?>\n<!-- The question card of c01-boss-your-agents; ../draw-opening.py writes it. -->\n'
+    f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + r(0, 0, W, H, PAPER)
+    + '<g opacity="0.28">' + ''.join(ominous()[1:]) + '</g>'
+    + t(W/2, H/2+40, "Who's the boss now?", 124, INK, bold=True, anchor='middle') + '</svg>\n')
