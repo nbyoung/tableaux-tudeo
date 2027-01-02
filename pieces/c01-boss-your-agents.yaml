@@ -68,7 +68,7 @@ scenes:
     fidelity: rendered
     pad: 0.15s
     visual:
-      describe: "One ominous red agent icon, larger than the page"
+      describe: "One ominous red agent icon, as tall as the page, with two empty eyes"
       source: diagrams/opening/beat-1.svg
     narration: |
       Are agents taking over your life?

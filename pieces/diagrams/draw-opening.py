@@ -143,17 +143,14 @@ def multiply():
     return b
 
 def ominous():
-    # One red agent, larger than the page: its head runs off the bottom edge, and its lids slant down to the middle.
-    x, y, s = W/2-520, 150, 1040
+    # One red agent that just fits the height of the page, antenna to chin: two empty eyes are its whole face.
+    k, m = (H-20)/1208, 10      # the shape stands 1208 high as drawn; m is the gap it leaves above and below
     return [r(0, 0, W, H, PAPER),
+            f'<g transform="translate({W/2} {m}) scale({k:.4f}) translate({-W/2} 18)">',
             f'<rect x="{W/2-34}" y="20" width="68" height="150" fill="{RED}"/>', f'<circle cx="{W/2}" cy="52" r="70" fill="{RED}"/>',
-            r(x, y, s, s, RED, s*0.22),
-            *(f'<circle cx="{cx}" cy="600" r="120" fill="#FFF"/><circle cx="{cx+d}" cy="628" r="46" fill="{INK}"/>'
-              for cx, d in ((W/2-230, 34), (W/2+230, -34))),
-            f'<path d="M{W/2-400} 420 L{W/2-70} 560 L{W/2-70} 470 L{W/2-400} 400 Z" fill="{RED}"/>',
-            f'<path d="M{W/2+400} 420 L{W/2+70} 560 L{W/2+70} 470 L{W/2+400} 400 Z" fill="{RED}"/>',
-            f'<path d="M{W/2-420} 452 L{W/2-60} 590" stroke="{INK}" stroke-width="30" stroke-linecap="round"/>',
-            f'<path d="M{W/2+420} 452 L{W/2+60} 590" stroke="{INK}" stroke-width="30" stroke-linecap="round"/>']
+            r(W/2-520, 150, 1040, 1040, RED, 1040*0.22),
+            *(f'<circle cx="{cx}" cy="600" r="120" fill="#FFF"/>' for cx in (W/2-230, W/2+230)),
+            '</g>']
 
 L = [toasts(), prompts(), sessions(), branches(), diffs(), multiply()]
 badges = [[3, 0, 1, 0, 2, 0], [9, 2, 4, 1, 6, 0], [17, 8, 12, 5, 9, 3], [24, 12, 19, 8, 14, 7], [41, 26, 33, 17, 28, 12], [41, 26, 33, 17, 28, 12]]
@@ -169,7 +166,7 @@ for n in range(1, 7):
         f'<?xml version="1.0" encoding="UTF-8"?>\n<!-- Beat {n} of the opening of c01-boss-your-agents; ../draw-opening.py writes it. -->\n'
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + ''.join(body) + '</svg>\n')
 
-# The question card: the subdued agent alone, and the question centred across its forehead, above the brows.
+# The question card: the subdued agent alone, and the question centred across its forehead, above the eyes.
 open(os.path.join(out, 'who-is-boss.svg'), 'w').write(
     f'<?xml version="1.0" encoding="UTF-8"?>\n<!-- The question card of c01-boss-your-agents; ../draw-opening.py writes it. -->\n'
     f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">' + r(0, 0, W, H, PAPER)
